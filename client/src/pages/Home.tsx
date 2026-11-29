@@ -13,6 +13,10 @@ import QuickNav from "@/components/musical/QuickNav";
 import HeroProof from "@/components/brand/HeroProof";
 import ServiceCrossNav from "@/components/brand/ServiceCrossNav";
 import { useEffect, useRef, useState } from "react";
+import { PriceNotice, PriceDelta } from "@/components/brand/PriceUpdate";
+import { MUSICAL_UPDATE, byKey } from "@/data/priceUpdate";
+const PU_MW = { accent: "#d9b86c", text: "#fff4d8", sub: "rgba(215,204,180,0.62)", serif: "'Noto Serif KR', serif", display: "'Cormorant Garamond', 'Noto Serif KR', serif" };
+
 import {
   Award,
   CheckCircle2,
@@ -835,6 +839,7 @@ export default function Home() {
               description="구성은 남녀 혼성으로 진행됩니다."
               align="center"
             />
+            <div className="mt-10"><PriceNotice {...PU_MW} /></div>
             <div className="mt-12 grid gap-6 lg:grid-cols-3">
               {packages.map((pkg) => (
                 <article key={pkg.title} className="relative overflow-hidden rounded-[1.6rem] border border-[#d9b86c]/18 bg-[#120f0b] p-5 transition duration-500 hover:border-[#d9b86c]/35 hover:shadow-[0_0_30px_rgba(217,184,108,0.08)] sm:rounded-[2.2rem] sm:p-7">
@@ -847,15 +852,21 @@ export default function Home() {
                   </div>
                   <p className="mt-6 min-h-[4.5rem] leading-8 text-[#d7ccb4]/74">{pkg.description}</p>
                   <div className="mt-8 space-y-3">
-                    {pkg.prices.map(([songs, price, grade]) => (
-                      <div key={`${pkg.title}-${songs}`} className="flex items-center justify-between rounded-2xl border border-white/8 bg-white/[0.04] px-5 py-4">
-                        <div>
-                          <p className="font-serif-kr text-lg font-semibold text-[#fff4d8]">{songs}</p>
-                          <p className="text-xs font-semibold tracking-[0.16em] text-[#d7ccb4]/55">{grade}</p>
+                    {pkg.prices.map(([songs, price, grade]) => {
+                      const nx = byKey(MUSICAL_UPDATE, `${parseInt(pkg.people)}-${parseInt(songs)}`)!;
+                      return (
+                      <div key={`${pkg.title}-${songs}`} className="rounded-2xl border border-white/8 bg-white/[0.04] px-5 py-4">
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <p className="font-serif-kr text-lg font-semibold text-[#fff4d8]">{songs}</p>
+                            <p className="text-xs font-semibold tracking-[0.16em] text-[#d7ccb4]/55">{grade}</p>
+                          </div>
+                          <p className="font-display text-2xl font-bold text-[#d9b86c]">{price}</p>
                         </div>
-                        <p className="font-display text-2xl font-bold text-[#d9b86c]">{price}</p>
+                        <PriceDelta {...PU_MW} variant="right" className="mt-3 border-t border-[#d9b86c]/15 pt-3" now={nx.now} next={nx.next} />
                       </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 </article>
               ))}
