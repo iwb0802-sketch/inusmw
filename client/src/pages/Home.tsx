@@ -48,7 +48,7 @@ const packageUrl = "https://www.inusmusic.com/package";
 const reviewUrl = "http://musicin.godohosting.com/bbs/board.php?bo_table=forum";
 const musicalSongUrl = "https://blog.naver.com/inusmusics/223839441679";
 const eventBenefitUrl = "https://blog.naver.com/inusmusics/220652958346";
-const videoArchiveUrl = "https://blog.naver.com/PostThumbnailList.nhn?isHttpsRedirect=true&from=postList&blogId=inusmusics&categoryNo=40&currentPage=1";
+const videoArchiveUrl = "https://www.youtube.com/playlist?list=PL1QdKg932DWKgB-NoDZXZpfW29yTBNf4j";
 
 const navItems = [
   ["메인", "#top"],
