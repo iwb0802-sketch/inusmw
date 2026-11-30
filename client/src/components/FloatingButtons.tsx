@@ -105,7 +105,7 @@ export default function FloatingButtons() {
 
         {/* 왼쪽: 실황영상보기 - 골드 테마 */}
         <a
-          href="https://blog.naver.com/PostThumbnailList.nhn?isHttpsRedirect=true&from=postList&blogId=inusmusics&categoryNo=40&currentPage=1"
+          href="https://www.youtube.com/playlist?list=PL1QdKg932DWKgB-NoDZXZpfW29yTBNf4j"
           target="_blank"
           rel="noopener noreferrer"
           className={`${visible ? 'pointer-events-auto' : 'pointer-events-none'} flex items-center gap-2 px-4 py-3 rounded-full border border-[#d9b86c]/45 bg-[linear-gradient(135deg,rgba(20,16,11,0.96),rgba(9,8,6,0.92))] text-[#f8edd4] hover:border-[#d9b86c]/75 hover:bg-[#120f0b] transition-all duration-300 shadow-[0_8px_28px_rgba(0,0,0,0.4)] backdrop-blur-xl group shrink-0`}
