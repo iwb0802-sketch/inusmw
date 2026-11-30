@@ -203,10 +203,18 @@ function vitePluginStorageProxy(): Plugin {
   };
 }
 
-const plugins = [react(), tailwindcss(), jsxLocPlugin(), vitePluginManusRuntime(), vitePluginManusDebugCollector(), vitePluginStorageProxy()];
+// 미리보기용 Manus 런타임(약 366KB 인라인 스크립트)은 개발 서버에서만 사용한다. 운영 빌드 HTML에는 넣지 않는다.
+const buildPlugins = (command: string) => [
+  react(),
+  tailwindcss(),
+  jsxLocPlugin(),
+  ...(command === "serve" ? [vitePluginManusRuntime()] : []),
+  vitePluginManusDebugCollector(),
+  vitePluginStorageProxy(),
+];
 
-export default defineConfig({
-  plugins,
+export default defineConfig(({ command }) => ({
+  plugins: buildPlugins(command),
   resolve: {
     alias: {
       "@": path.resolve(import.meta.dirname, "client", "src"),
@@ -239,4 +247,4 @@ export default defineConfig({
       deny: ["**/.*"],
     },
   },
-});
+}));
