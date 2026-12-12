@@ -192,7 +192,7 @@ const sampleVideos = [
   { title: "사랑은 열린문", src: "https://serviceapi.nmv.naver.com/flash/convertIframeTag.nhn?vid=5B595C338D4E39A87E3BB9F35E9BB7398AFC&outKey=V1235702208ba5c0d5805757bd6f9e80411aa8699fd94ca305514757bd6f9e80411aa&width=544&height=306" },
   { title: "사랑하면 서로를 알 수 있어", src: "https://serviceapi.nmv.naver.com/flash/convertIframeTag.nhn?vid=CD46F3B9133372D36155E77B8BF50C066627&outKey=V123aa00a228eac54135ef304a285d6f73523cdcdefea66fbbfc2f304a285d6f73523&width=544&height=306" },
   { title: "메리유", src: "https://serviceapi.nmv.naver.com/flash/convertIframeTag.nhn?vid=81D593B61FF86792B353FE57369B45F80247&outKey=V127e2ef640f9dc66e0c0b2bc6edd3ea07a14f32eb14ebfcb848db2bc6edd3ea07a14&width=544&height=306" },
-  { title: "Season of Love", src: "https://serviceapi.nmv.naver.com/flash/convertIframeTag.nhn?vid=87EEDCC92461CF74444F4496BD6CF69AE726&outKey=V1286797a5308e0bc08da51d1ae7ac3c51b59948f82f1107cc2e851d1ae7ac3c51b59&width=544&height=306" },
+  { title: "Seasons of Love", src: "https://serviceapi.nmv.naver.com/flash/convertIframeTag.nhn?vid=87EEDCC92461CF74444F4496BD6CF69AE726&outKey=V1286797a5308e0bc08da51d1ae7ac3c51b59948f82f1107cc2e851d1ae7ac3c51b59&width=544&height=306" },
   { title: "Can’t Take My Eyes Off You", src: "https://serviceapi.nmv.naver.com/flash/convertIframeTag.nhn?vid=589347779EB5CA627393F50A90352DF3E3D1&outKey=V121035bcdd6ca6a54d98c4bb43c3dabf3d306987d7d7feee5970c4bb43c3dabf3d30&width=544&height=306" },
 ];
 
@@ -874,9 +874,9 @@ export default function Home() {
             <div className="mt-8 rounded-[1.8rem] border border-[#d9b86c]/20 bg-[#130f0b] p-6 text-center">
               <p className="font-serif-kr text-base font-semibold tracking-[-0.04em] text-[#fff4d8] sm:text-xl">신랑·신부 참여형은 별도 상담형입니다.</p>
               <p className="mt-3 text-sm leading-7 text-[#d7ccb4]/76 sm:text-base sm:leading-8">
-                리스트 외 신청곡, 배우와 함께 부르는<br className="sm:hidden" />
-                입장·축가, 특별 연출은<br className="sm:hidden" />
-                곡과 동선에 따라 추가 비용이<br className="sm:hidden" />
+                리스트 외 신청곡, 배우와 함께 부르는 <br className="sm:hidden" />
+                입장·축가, 특별 연출은 <br className="sm:hidden" />
+                곡과 동선에 따라 추가 비용이 <br className="sm:hidden" />
                 발생할 수 있어 상담 후 확정됩니다.
               </p>
             </div>
@@ -889,8 +889,8 @@ export default function Home() {
               <p className="section-kicker">Complete Wedding Package</p>
               <h3 className="mt-3 font-serif-kr text-2xl font-semibold text-[#fff4d8] md:text-3xl">완성형 웨딩 패키지</h3>
               <p className="mt-5 text-[0.95rem] leading-7 text-[#efe2c8]/86 md:text-base md:leading-8">
-                <span className="block sm:inline">사회 · 축가 · 연주 ·</span>
-                <span className="block sm:ml-1 sm:inline">뮤지컬웨딩을</span>
+                <span className="block sm:inline">사회 · 축가 · 연주 ·</span>{" "}
+                <span className="block sm:inline">뮤지컬웨딩을</span>
                 <span className="block">각각 따로 준비하지 마세요.</span>
                 <span className="mt-1 block text-[#fff4d8]">하나로 설계될 때</span>
                 <span className="block">예식의 흐름과 완성도가 달라집니다.</span>
@@ -1117,8 +1117,8 @@ export default function Home() {
                 <span className="block gold-text">안내드립니다.</span>
               </h2>
               <p className="mx-auto mt-6 max-w-[38rem] text-[0.82rem] leading-7 text-[#d7ccb4]/78 min-[360px]:text-[0.88rem] sm:text-base sm:leading-8 md:text-lg">
-                원하시는 분위기를 말씀해 주시면<br className="sm:hidden" />
-                인원, 곡, 장면 구성을 쉽게 정리해<br className="sm:hidden" />
+                원하시는 분위기를 말씀해 주시면 <br className="sm:hidden" />
+                인원, 곡, 장면 구성을 쉽게 정리해 <br className="sm:hidden" />
                 상담에서 안내드릴게요.
               </p>
               <div className="mt-10 flex w-full max-w-md flex-col items-center justify-center gap-3 sm:max-w-none sm:flex-row sm:gap-4">
