@@ -83,10 +83,10 @@ const concerns = [
 ];
 
 const primaryVideos = [
-  { title: "뮤지컬웨딩 오프닝축가: 웨딩데이", scene: "Opening Song", embed: "https://www.youtube.com/embed/yfmByEolXf4" },
-  { title: "뮤지컬웨딩 축가: 성혼선언가", scene: "Declaration Song", embed: "https://www.youtube.com/embed/wf-DJdRBTWo" },
-  { title: "뮤지컬웨딩 축가: 좋겠다", scene: "Blessing Song", embed: "https://www.youtube.com/embed/J5d_skkGdZs" },
-  { title: "뮤지컬웨딩 행진: 안녕", scene: "Final March", embed: "https://www.youtube.com/embed/9nSLO6RfCBg" },
+  { title: "위례 밀리토피아 호텔 오프닝 \"Be Our Guest\"", scene: "Opening Performance", embed: "https://www.youtube.com/embed/Ur71OJxzPJg" },
+  { title: "뮤지컬 4인 오프닝공연 \"Ring in the Season\" (겨울왕국) · 르비르모어 웨딩홀", scene: "Opening Performance", embed: "https://www.youtube.com/embed/tKTQATgVhFE" },
+  { title: "뮤지컬 2인 축가 \"그중에 그대를 만나\"", scene: "Blessing Song", embed: "https://www.youtube.com/embed/jd1qDPhLev0" },
+  { title: "뮤지컬 4인 행진 \"안녕\"", scene: "Final March", embed: "https://www.youtube.com/embed/9nSLO6RfCBg" },
 ];
 
 const reviewImages = [
