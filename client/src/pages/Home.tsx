@@ -6,6 +6,7 @@
  */
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
+import VenueVideoGallery, { type VenueVideo, type VenueVideoTheme } from "@/components/VenueVideoGallery";
 import { Button } from "@/components/ui/button";
 import InusCardPopup from "@/components/InusCardPopup";
 import FloatingButtons from "@/components/FloatingButtons";
@@ -82,12 +83,24 @@ const concerns = [
   ["당일에 문제가 생기면 어떡하지?", "도착 시간, 사회자 멘트 조율, 리허설 절차로 예식 당일 커뮤니케이션을 미리 정리합니다."],
 ];
 
-const primaryVideos = [
-  { title: "위례 밀리토피아 호텔 오프닝 \"Be Our Guest\"", scene: "Opening Performance", embed: "https://www.youtube.com/embed/Ur71OJxzPJg" },
-  { title: "뮤지컬 4인 오프닝공연 \"Ring in the Season\" (겨울왕국) · 르비르모어 웨딩홀", scene: "Opening Performance", embed: "https://www.youtube.com/embed/tKTQATgVhFE" },
-  { title: "뮤지컬 2인 축가 \"그중에 그대를 만나\"", scene: "Blessing Song", embed: "https://www.youtube.com/embed/jd1qDPhLev0" },
-  { title: "뮤지컬 4인 행진 \"안녕\"", scene: "Final March", embed: "https://www.youtube.com/embed/9nSLO6RfCBg" },
+const venueVideos: VenueVideo[] = [
+  { id: "GV0fMbTAoBE", orientation: "portrait", venue: "임피리얼 팰리스", scene: "셀레나홀 축가", ensemble: "4인 뮤지컬웨딩", song: "\u201CCan\u2019t Help Falling in Love\u201D" },
+  { id: "YCcLFeq0JNo", orientation: "portrait", venue: "더 링크 호텔", scene: "신부 입장", ensemble: "4인 뮤지컬웨딩", song: "\u3008완전한 사랑\u3009" },
+  { id: "7MImHW8G5Cc", orientation: "portrait", venue: "더 채플 앳 청담", scene: "축가 · 버진로드", ensemble: "4인 뮤지컬웨딩", song: "\u3008꽃길만 걷게 해줄게\u3009" },
+  { id: "Ur71OJxzPJg", orientation: "landscape", venue: "위례 밀리토피아 호텔", scene: "오프닝 공연", ensemble: "뮤지컬웨딩", song: "\u201CBe Our Guest\u201D" },
 ];
+
+const venueTheme: VenueVideoTheme = {
+  accent: "#d9b86c",
+  text: "#fff4d8",
+  muted: "rgba(255,244,216,0.58)",
+  cardBg: "#14100b",
+  border: "rgba(217,184,108,0.16)",
+  borderHover: "rgba(217,184,108,0.42)",
+  serif: "'Noto Serif KR', serif",
+  radius: "1.5rem",
+  tint: "rgba(13,10,7,0.6)",
+};
 
 const reviewImages = [
   { src: "/images/inus-review-slide-1.jpg", alt: "실제 고객 만족후기 캡처 1" },
@@ -632,22 +645,8 @@ export default function Home() {
               align="center"
               compact
             />
-            <div className="mt-10 grid gap-4 sm:gap-6 md:grid-cols-2">
-              {primaryVideos.map((video) => {
-                const ytId = video.embed.split("/embed/")[1]?.split("?")[0];
-                const thumb = `https://img.youtube.com/vi/${ytId}/maxresdefault.jpg`;
-                return (
-                  <article key={video.title} className="overflow-hidden rounded-[1.5rem] border border-[#d9b86c]/16 bg-[#14100b] shadow-2xl shadow-black/25 sm:rounded-[2rem]">
-                    <AspectRatio ratio={16 / 9}>
-                      <YtThumbnail embedSrc={video.embed} thumb={thumb} title={video.title} />
-                    </AspectRatio>
-                    <div className="p-3.5 sm:p-5">
-                      <p className="text-xs font-bold tracking-[0.22em] text-[#9ed4c0]">{video.scene}</p>
-                      <h3 className="mt-2 font-serif-kr text-xl font-semibold text-[#fff4d8]">{video.title}</h3>
-                    </div>
-                  </article>
-                );
-              })}
+            <div className="mt-10">
+              <VenueVideoGallery videos={venueVideos} theme={venueTheme} />
             </div>
 
             <div className="mt-10 border-t border-[#d9b86c]/12 pt-8">
