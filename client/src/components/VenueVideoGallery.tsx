@@ -192,21 +192,25 @@ export default function VenueVideoGallery({
                 style={{ color: theme.muted, wordBreak: "keep-all", textWrap: "pretty" }}
               >
                 {v.scene}
-                <span className="mx-2 opacity-50" aria-hidden="true">
-                  ·
-                </span>
-                <span style={{ color: theme.text, opacity: 0.85 }}>
-                  {(() => {
-                    const m = v.song.match(/^(.*?)\s*(\([^)]*\))$/);
-                    return m ? (
-                      <>
-                        {m[1]} <span className="whitespace-nowrap opacity-80">{m[2]}</span>
-                      </>
-                    ) : (
-                      v.song
-                    );
-                  })()}
-                </span>
+                {v.song ? (
+                  <>
+                    <span className="mx-2 opacity-50" aria-hidden="true">
+                      ·
+                    </span>
+                    <span style={{ color: theme.text, opacity: 0.85 }}>
+                      {(() => {
+                        const m = v.song.match(/^(.*?)\s*(\([^)]*\))$/);
+                        return m ? (
+                          <>
+                            {m[1]} <span className="whitespace-nowrap opacity-80">{m[2]}</span>
+                          </>
+                        ) : (
+                          v.song
+                        );
+                      })()}
+                    </span>
+                  </>
+                ) : null}
               </p>
             </div>
           </article>

@@ -88,6 +88,8 @@ const venueVideos: VenueVideo[] = [
   { id: "YCcLFeq0JNo", orientation: "portrait", venue: "더 링크 호텔", scene: "신부 입장", ensemble: "4인 뮤지컬웨딩", song: "\u3008완전한 사랑\u3009" },
   { id: "7MImHW8G5Cc", orientation: "portrait", venue: "더 채플 앳 청담", scene: "축가 · 버진로드", ensemble: "4인 뮤지컬웨딩", song: "\u3008꽃길만 걷게 해줄게\u3009" },
   { id: "Ur71OJxzPJg", orientation: "landscape", venue: "위례 밀리토피아 호텔", scene: "오프닝 공연", ensemble: "2인 뮤지컬웨딩", song: "\u201CBe Our Guest\u201D" },
+  { id: "bzvDC-esh7I", orientation: "portrait", venue: "더 베뉴지 서울", scene: "행진", ensemble: "2인 뮤지컬웨딩", song: "\u201CMarry You\u201D" },
+  { id: "6hRaGBWiFno", orientation: "portrait", venue: "더 채플 앳 청담", scene: "신랑 입장", ensemble: "4인 뮤지컬웨딩", song: "\u3008내일로 가는 계단\u3009" },
 ];
 
 const venueTheme: VenueVideoTheme = {
