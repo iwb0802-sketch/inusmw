@@ -102,7 +102,7 @@ const processSteps = [
   { no: "03", title: "신랑입장", body: "밝고 힘 있는 등장" },
   { no: "04", title: "신부입장", body: "감정선이 살아나는 입장" },
   { no: "05", title: "동시입장", body: "두 분이 함께 여는 장면" },
-  { no: "06", title: "한곡 따로 입장", body: "입장곡 별도 구성" },
+  { no: "06", title: "개별 입장", body: "신랑·신부 입장곡을 따로 구성" },
   { no: "07", title: "축가", body: "배우 보컬 중심 축하" },
   { no: "08", title: "행진", body: "마지막 박수까지 연결" },
   { no: "09", title: "이벤트", body: "참여형 장면 별도 설계" },
@@ -281,7 +281,7 @@ const qna = [
   },
   {
     q: "곡과 구성은 직접 골라야 하나요?",
-    a: "원하는 분위기를 알려주시면 곡리스트와 구성 인원, 장면별 흐름을 함께 제안합니다. 아직 곡을 정하지 못한 상태에서도 상담이 가능합니다.",
+    a: "원하는 분위기를 알려주시면 곡 리스트와 구성 인원, 장면별 흐름을 함께 제안합니다. 아직 곡을 정하지 못한 상태에서도 상담이 가능합니다.",
   },
 ];
 
@@ -528,7 +528,7 @@ export default function Home() {
                 <span className="block sm:inline">하나의 완성된 서사로 예식을 만듭니다.</span>
               </p>
               <div className="mt-7 flex w-full max-w-md flex-col items-center justify-center gap-3 sm:mt-8 sm:max-w-none sm:flex-row sm:gap-4">
-                <ConsultationButton>카카오톡 상담요청하기</ConsultationButton>
+                <ConsultationButton>카카오톡 상담</ConsultationButton>
                 <Button asChild size="lg" className="w-full rounded-lg border border-[#d9b86c] bg-transparent px-5 py-4 text-sm font-bold text-white transition hover:bg-[#d9b86c]/10 hover:text-white sm:w-auto sm:px-7 sm:py-6 sm:text-base">
                   <a href="#details">자세한 내용 보기</a>
                 </Button>
@@ -562,13 +562,13 @@ export default function Home() {
               <img src={microphoneImage} alt="골드 톤 마이크 디테일" className="h-[28rem] w-full rounded-[2rem] object-cover" />
               <div className="absolute bottom-8 left-8 right-8 rounded-[1.4rem] border border-white/12 bg-black/55 p-5 backdrop-blur-md">
                 <p className="font-serif-kr text-lg font-semibold text-[#fff4d8] sm:text-2xl"><span className="block sm:inline">주인공은 배우가 아니라</span> <span className="block sm:inline">두 분입니다.</span></p>
-                <p className="mt-3 text-sm leading-7 text-[#d7ccb4]/78">공연의 화려함을 웨딩의 품격 안으로 절제해 넣습니다.</p>
+                <p className="mt-3 text-sm leading-7 text-[#d7ccb4]/78">예식의 품격에 맞춰 공연의 화려함을 섬세하게 조율합니다.</p>
               </div>
             </div>
             <div>
               <SectionTitle
                 title={"뮤지컬웨딩, 과하지 않을까\n걱정되셨나요?"}
-                description="과하지 않게, 필요한 순간에만 음악과 배우를 더해 예식의 품격과 감동을 더욱 선명하게 완성합니다."
+                description="필요한 장면에 배우와 음악을 더해, 예식의 중심이 두 분에게 머물도록 연출합니다."
                 compact
               />
               <div className="mt-9 space-y-4">
@@ -590,7 +590,7 @@ export default function Home() {
             <div className="inline-flex items-center gap-3">
               <div className="w-8 h-px" style={{ background: "linear-gradient(to right, transparent, #d9b86c)" }} />
               <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(1.6rem,4vw,2.4rem)", fontWeight: 700, color: "#fff" }}>
-                <span style={{ color: "#d9b86c" }}>224</span>
+                <span style={{ color: "#d9b86c" }}>223</span>
                 <span style={{ color: "#9ed4c0", fontSize: "1.2rem" }}>+</span>
               </span>
               <div className="w-8 h-px" style={{ background: "linear-gradient(to left, transparent, #d9b86c)" }} />
@@ -773,11 +773,11 @@ export default function Home() {
             <Accordion type="single" collapsible className="mt-5 rounded-[2rem] border border-[#d9b86c]/16 bg-[#120f0b] p-3">
               <AccordionItem value="songs" className="border-b-0">
                 <AccordionTrigger className="rounded-[1.6rem] px-5 pb-2 pt-5 text-left font-serif-kr text-xl font-semibold text-[#fff4d8] hover:no-underline md:text-2xl">
-                  뮤지컬 대표 곡리스트 보기
+                  뮤지컬 대표 곡 리스트 보기
                 </AccordionTrigger>
-                <p className="px-5 pb-5 text-sm leading-7 text-[#9ed4c0]/85">예약시 메일로 더 많은 곡리스트를 제공해 드리고 있습니다.</p>
+                <p className="px-5 pb-5 text-sm leading-7 text-[#9ed4c0]/85">예약 후 전체 곡 리스트를 메일로 보내 드립니다.</p>
                 <AccordionContent className="px-3 pb-4">
-                  <p className="px-2 pb-5 leading-8 text-[#d7ccb4]/76">곡리스트는 상담 시 예식 순서와 홀 조건에 맞춰 최종 제안됩니다.</p>
+                  <p className="px-2 pb-5 leading-8 text-[#d7ccb4]/76">곡 리스트는 상담 시 예식 순서와 홀 조건에 맞춰 최종 제안됩니다.</p>
                   <div className="grid gap-3 md:grid-cols-2">
                     {songGroups.map((group) => (
                       <div key={group.title} className="rounded-[1.25rem] border border-[#d9b86c]/12 bg-black/25 p-4">
@@ -891,12 +891,12 @@ export default function Home() {
               <p className="mt-5 text-[0.95rem] leading-7 text-[#efe2c8]/86 md:text-base md:leading-8">
                 <span className="block sm:inline">사회 · 축가 · 연주 ·</span>{" "}
                 <span className="block sm:inline">뮤지컬웨딩을</span>
-                <span className="block">각각 따로 준비하지 마세요.</span>
-                <span className="mt-1 block text-[#fff4d8]">하나로 설계될 때</span>
-                <span className="block">예식의 흐름과 완성도가 달라집니다.</span>
+                <span className="block">한 팀이 함께 준비합니다.</span>
+                <span className="mt-1 block text-[#fff4d8]">각 식순이 자연스럽게 이어지도록</span>
+                <span className="block">예식 전체의 흐름을 세심하게 설계합니다.</span>
               </p>
               <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                <ConsultationButton>카톡으로 패키지 상담하기</ConsultationButton>
+                <ConsultationButton>카카오톡 상담</ConsultationButton>
                 <ExternalButton href={packageUrl}>패키지 상세 보기</ExternalButton>
               </div>
             </div>
@@ -947,7 +947,7 @@ export default function Home() {
                       <h3 className="font-serif-kr text-2xl font-semibold text-[#fff4d8] md:text-3xl">배우 프로필 목록</h3>
                       <span className="inline-flex items-center gap-1.5 rounded-full border border-[#d9b86c]/32 bg-[#d9b86c]/10 px-3 py-1 text-xs font-bold tracking-[0.02em] text-[#d9b86c]">
                         <Users className="h-3.5 w-3.5" />
-                        27인 총 출연진 풀 확보
+                        뮤지컬 배우 27인
                       </span>
                     </div>
                   </div>
@@ -1034,11 +1034,10 @@ export default function Home() {
               <Mic2 className="h-8 w-8 text-[#9ed4c0]" />
               <p className="section-kicker mt-6">Musical Song Only</p>
               <h2 className="mt-4 font-serif-kr text-3xl font-semibold leading-tight text-[#fff4d8] md:text-4xl">
-                <span className="block sm:inline">뮤지컬 축가만 찾고</span>
-                <span className="block sm:inline"> 계신다면?</span>
+                <span className="block sm:inline">뮤지컬 축가만</span>
+                <span className="block sm:inline"> 원하시는 경우</span>
               </h2>
-              <p className="mt-5 whitespace-nowrap font-serif-kr text-[1.22rem] font-semibold leading-snug tracking-[-0.03em] text-[#fff4d8] min-[375px]:text-[1.35rem] sm:text-2xl">무대처럼, 영화처럼 감동을</p>
-              <p className="mt-3 leading-8 text-[#d7ccb4]/76">선사할 단 하나의 축가를 예식 분위기에 맞춰 제안드립니다.</p>
+              <p className="mt-5 leading-8 text-[#d7ccb4]/76">뮤지컬 배우가 예식 분위기에 맞는 축가 한 곡을 제안합니다.</p>
               <div className="mt-7">
                 <ExternalButton href={musicalSongUrl} variant="mint">뮤지컬축가 안내 보기</ExternalButton>
               </div>
@@ -1047,15 +1046,13 @@ export default function Home() {
               <Gift className="h-8 w-8 text-[#d9b86c]" />
               <p className="section-kicker mt-6">Special Event</p>
               <h2 className="mt-4 font-serif-kr text-3xl font-semibold leading-tight text-[#fff4d8] md:text-4xl">
-                <span className="block">후기 참여혜택과</span>
-                <span className="block">특별 이벤트</span>
+                <span className="block">후기 참여 혜택</span>
               </h2>
               <Accordion type="single" collapsible className="mt-6 rounded-[1.65rem] border border-[#d9b86c]/18 bg-black/20 p-2">
                 <AccordionItem value="benefits" className="border-b-0">
                   <AccordionTrigger className="rounded-[1.35rem] px-4 py-4 text-left font-serif-kr text-lg font-semibold text-[#fff4d8] hover:no-underline">
                     후기 혜택 이벤트 보기
                   </AccordionTrigger>
-                  <p className="px-4 pb-4 text-sm leading-7 text-[#d7ccb4]/72">참여를 원하실 때만 세부 혜택을 확인하실 수 있도록 정리했습니다.</p>
                   <AccordionContent className="px-2 pb-3">
                     <div className="grid gap-3">
                       {benefitCards.map((benefit) => (
@@ -1119,10 +1116,10 @@ export default function Home() {
               <p className="mx-auto mt-6 max-w-[38rem] text-[0.82rem] leading-7 text-[#d7ccb4]/78 min-[360px]:text-[0.88rem] sm:text-base sm:leading-8 md:text-lg">
                 원하시는 분위기를 말씀해 주시면 <br className="sm:hidden" />
                 인원, 곡, 장면 구성을 쉽게 정리해 <br className="sm:hidden" />
-                상담에서 안내드릴게요.
+                상담에서 안내해 드립니다.
               </p>
               <div className="mt-10 flex w-full max-w-md flex-col items-center justify-center gap-3 sm:max-w-none sm:flex-row sm:gap-4">
-                <ConsultationButton>카카오톡 상담 시작하기</ConsultationButton>
+                <ConsultationButton>카카오톡 상담</ConsultationButton>
                 <Button asChild size="lg" variant="outline" className="w-full rounded-full border-[#d9b86c]/45 bg-black/20 px-5 py-4 text-sm font-bold text-[#f8edd4] hover:bg-[#d9b86c]/10 hover:text-white sm:w-auto sm:px-7 sm:py-6 sm:text-base">
                   <a href="#pricing">가격 구성 다시 보기 <ChevronRight className="ml-1 h-4 w-4" /></a>
                 </Button>
@@ -1139,13 +1136,13 @@ export default function Home() {
 
       <footer className="border-t border-[#d9b86c]/10 bg-[#070604] py-12">
         <div className="container flex flex-col items-center gap-3 text-center text-xs leading-6 text-[#d7ccb4]/55">
-          <p className="font-display text-sm tracking-[0.28em] text-[#fff4d8]">INUSMUSIC</p>
+          <p className="font-display text-sm tracking-[0.28em] text-[#fff4d8]">INUS MUSIC</p>
           <p className="text-[0.62rem] uppercase tracking-[0.3em] text-[#d9b86c]/70">Premium Musical Wedding</p>
           <div className="mt-3">
             <p>대표자: 신유진 | 사업자번호: 299-90-00178</p>
             <p>사무실 주소: 서울 광진구 자양로 165 4층 | TEL: 02-423-2772</p>
           </div>
-          <p className="mt-2 text-[#d7ccb4]/40">&copy; 2015-2026 INUSMUSIC. All rights reserved.</p>
+          <p className="mt-2 text-[#d7ccb4]/40">&copy; 2015-2026 INUS MUSIC. All rights reserved.</p>
         </div>
       </footer>
     </div>

@@ -61,10 +61,10 @@ export const MUSICAL_UPDATE: PriceRow[] = [
 
 /** 완성형 패키지 — 할인가 기준, 원 단위(만원 × 10,000) */
 export const PACKAGE_UPDATE: Record<string, PriceRow> = {
-  "classic-with": { key: "classic-with", label: "클래식 3중주 + 축가 + 주례있는 사회", now: 460000, next: 500000 },
-  "classic-without": { key: "classic-without", label: "클래식 3중주 + 축가 + 주례없는 사회", now: 480000, next: 520000 },
-  "jazz-with": { key: "jazz-with", label: "재즈 3중주 + 축가 + 주례있는 사회", now: 500000, next: 540000 },
-  "jazz-without": { key: "jazz-without", label: "재즈 3중주 + 축가 + 주례없는 사회", now: 520000, next: 560000 },
+  "classic-with": { key: "classic-with", label: "클래식 3중주 + 축가 + 주례 있는 사회", now: 460000, next: 500000 },
+  "classic-without": { key: "classic-without", label: "클래식 3중주 + 축가 + 주례 없는 사회", now: 480000, next: 520000 },
+  "jazz-with": { key: "jazz-with", label: "재즈 3중주 + 축가 + 주례 있는 사회", now: 500000, next: 540000 },
+  "jazz-without": { key: "jazz-without", label: "재즈 3중주 + 축가 + 주례 없는 사회", now: 520000, next: 560000 },
   "musical-2-basic": { key: "musical-2-basic", label: "실속형 뮤지컬 2인 + 사회", now: 450000, next: 480000 },
   "musical-2-normal": { key: "musical-2-normal", label: "일반형 뮤지컬 2인 + 사회", now: 500000, next: 540000 },
   "musical-4-basic": { key: "musical-4-basic", label: "실속형 뮤지컬 4인 + 사회", now: 680000, next: 730000 },
