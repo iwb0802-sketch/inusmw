@@ -103,26 +103,26 @@ export default function FloatingButtons() {
       }`}
     >
       {/* 한 줄: 영상보기 | SNS 아이콘 | 카톡상담 - 가운데 정렬 */}
-      <div className="flex justify-center items-stretch px-4 pb-6 gap-2">
+      <div className="flex justify-center items-stretch px-2 min-[480px]:px-4 pb-6 gap-1.5 min-[480px]:gap-2">
 
         {/* 왼쪽: 실황영상보기 - 골드 테마 */}
         <a
           href="https://www.youtube.com/playlist?list=PL1QdKg932DWKgB-NoDZXZpfW29yTBNf4j"
           target="_blank"
           rel="noopener noreferrer"
-          className={`relative ${visible ? 'pointer-events-auto' : 'pointer-events-none'} flex items-center gap-2 px-4 py-3 rounded-full border border-[#d9b86c]/45 bg-[linear-gradient(135deg,rgba(20,16,11,0.96),rgba(9,8,6,0.92))] text-[#f8edd4] hover:border-[#d9b86c]/75 hover:bg-[#120f0b] transition-all duration-300 shadow-[0_8px_28px_rgba(0,0,0,0.4)] backdrop-blur-xl group shrink-0`}
+          className={`relative ${visible ? 'pointer-events-auto' : 'pointer-events-none'} flex items-center gap-2 px-2.5 min-[480px]:px-4 py-3 rounded-full border border-[#d9b86c]/45 bg-[linear-gradient(135deg,rgba(20,16,11,0.96),rgba(9,8,6,0.92))] text-[#f8edd4] hover:border-[#d9b86c]/75 hover:bg-[#120f0b] transition-all duration-300 shadow-[0_8px_28px_rgba(0,0,0,0.4)] backdrop-blur-xl group shrink-0`}
           onPointerEnter={live.dismiss}
           onClick={live.dismiss}
         >
           {live.on && <LiveGlowLayer rgb="217,184,108" />}
-          <Play className="w-4 h-4 text-[#d9b86c] group-hover:scale-110 transition-transform duration-300" strokeWidth={1.5} />
-          <span className="text-xs font-semibold tracking-wide" style={{ fontFamily: "'Noto Serif KR', serif" }}>
+          <Play className="max-[479px]:hidden w-4 h-4 text-[#d9b86c] group-hover:scale-110 transition-transform duration-300" strokeWidth={1.5} />
+          <span className="b4 whitespace-nowrap">
             실황영상보기
           </span>
         </a>
 
         {/* 가운데: SNS 아이콘 - 골드 테마 */}
-        <div className={`${visible ? 'pointer-events-auto' : 'pointer-events-none'} flex items-center gap-0 rounded-full border border-[#d9b86c]/30 bg-[linear-gradient(135deg,rgba(20,16,11,0.96),rgba(9,8,6,0.92))] shadow-[0_8px_28px_rgba(0,0,0,0.4)] backdrop-blur-xl shrink-0 overflow-hidden`}>
+        <div className={`${visible ? 'pointer-events-auto' : 'pointer-events-none'} flex items-center gap-0 max-[359px]:hidden rounded-full border border-[#d9b86c]/30 bg-[linear-gradient(135deg,rgba(20,16,11,0.96),rgba(9,8,6,0.92))] shadow-[0_8px_28px_rgba(0,0,0,0.4)] backdrop-blur-xl shrink-0 overflow-hidden`}>
           {snsLinks.map((sns, i) => (
             <a
               key={sns.label}
@@ -130,7 +130,7 @@ export default function FloatingButtons() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={sns.label}
-              className={`flex items-center justify-center w-11 h-full py-3 text-[#d9b86c]/65 hover:text-[#d9b86c] hover:bg-[#d9b86c]/10 transition-all duration-200 active:scale-95 ${
+              className={`flex items-center justify-center w-8 min-[480px]:w-11 h-full py-3 text-[#d9b86c]/65 hover:text-[#d9b86c] hover:bg-[#d9b86c]/10 transition-all duration-200 active:scale-95 ${
                 i < snsLinks.length - 1 ? "border-r border-[#d9b86c]/15" : ""
               }`}
             >
@@ -147,10 +147,10 @@ export default function FloatingButtons() {
           href="https://pf.kakao.com/_wxovaM/chat"
           target="_blank"
           rel="noopener noreferrer"
-          className={`${visible ? 'pointer-events-auto' : 'pointer-events-none'} flex items-center gap-2 px-4 py-3 rounded-full border border-[#d9b86c]/70 bg-[linear-gradient(135deg,#d4956a_0%,#f5dfc0_48%,#d9b86c_100%)] text-[#1a0e06] hover:brightness-110 transition-all duration-300 shadow-[0_8px_28px_rgba(217,184,108,0.25)] group shrink-0`}
+          className={`${visible ? 'pointer-events-auto' : 'pointer-events-none'} flex items-center gap-2 px-2.5 min-[480px]:px-4 py-3 rounded-full border border-[#d9b86c]/70 bg-[linear-gradient(135deg,#d4956a_0%,#f5dfc0_48%,#d9b86c_100%)] text-[#1a0e06] hover:brightness-110 transition-all duration-300 shadow-[0_8px_28px_rgba(217,184,108,0.25)] group shrink-0`}
         >
-          <MessageCircle className="w-4 h-4 group-hover:scale-110 transition-transform duration-300" strokeWidth={1.5} />
-          <span className="text-xs font-extrabold tracking-wide" style={{ fontFamily: "'Noto Serif KR', serif" }}>
+          <MessageCircle className="max-[479px]:hidden w-4 h-4 group-hover:scale-110 transition-transform duration-300" strokeWidth={1.5} />
+          <span className="b4 whitespace-nowrap">
             카카오톡 상담
           </span>
         </a>

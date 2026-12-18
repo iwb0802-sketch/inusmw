@@ -165,30 +165,26 @@ export default function VenueVideoGallery({
             <div className="px-5 pb-6 pt-5 md:px-7 md:pb-7 md:pt-6">
               <div className="flex items-center gap-3">
                 <span
-                  className="text-[11px] tracking-[0.28em]"
-                  style={{ color: theme.accent, fontFamily: "'Playfair Display', 'Cormorant Garamond', serif" }}
+                  className="t7"
+                  style={{ color: theme.accent }}
                 >
                   {pad(i + 1)}
                 </span>
                 <span className="h-px flex-1" style={{ background: `${theme.accent}40` }} />
-                <span className="text-[11px] tracking-[0.12em]" style={{ color: theme.accent }}>
+                <span className="t7" style={{ color: theme.accent }}>
                   {v.ensemble}
                 </span>
               </div>
               <h3
-                className="mt-3.5 text-[1.3rem] leading-snug md:text-[1.5rem]"
+                className="t3 mt-3.5"
                 style={{
-                  color: theme.text,
-                  fontFamily: theme.serif,
-                  fontWeight: 600,
-                  wordBreak: "keep-all",
-                  textWrap: "balance",
+                  color: theme.text, wordBreak: "keep-all", textWrap: "balance",
                 }}
               >
                 {v.venue}
               </h3>
               <p
-                className="mt-1.5 text-[13px] leading-relaxed md:text-sm"
+                className="t7 mt-1.5"
                 style={{ color: theme.muted, wordBreak: "keep-all", textWrap: "pretty" }}
               >
                 {v.scene}

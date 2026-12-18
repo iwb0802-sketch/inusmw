@@ -130,7 +130,7 @@
 
   body {
     @apply bg-background text-foreground;
-    font-family: "Pretendard", "Noto Serif KR", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: var(--font-sans);
     text-rendering: optimizeLegibility;
   }
 
@@ -167,11 +167,11 @@
   }
 
   .font-display {
-    font-family: "Cormorant Garamond", "Noto Serif KR", serif;
+    font-family: var(--font-display-en);
   }
 
   .font-serif-kr {
-    font-family: "Noto Serif KR", serif;
+    font-family: var(--font-serif-kr);
   }
 
   .gold-text {
@@ -234,11 +234,12 @@
   }
 
   .section-kicker {
-    letter-spacing: 0.28em;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
     color: #9ed4c0;
-    font-size: 0.74rem;
-    font-weight: 700;
+    font-size: 12px;
+    line-height: 1.4;
+    font-weight: 500;
   }
 
   .luxury-divider {
@@ -374,3 +375,6 @@
 .svc-page { word-break: keep-all; overflow-wrap: break-word; font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
 .svc-page p, .svc-page li, .svc-page dd, .svc-page blockquote { text-wrap: pretty; }
 .svc-page h1, .svc-page h2, .svc-page h3, .svc-page h4 { text-wrap: balance; }
+
+/* 타이포그래피 통일 — 반드시 맨 끝 */
+@import "./typography.css";

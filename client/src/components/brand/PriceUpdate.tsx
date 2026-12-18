@@ -16,8 +16,8 @@ export type PUTheme = {
   display?: string;
 };
 
-const SERIF = "'Noto Serif KR', 'Playfair Display', serif";
-const DISPLAY = "'Playfair Display', 'Cormorant Garamond', serif";
+const SERIF = "var(--font-serif-kr)";
+const DISPLAY = "var(--font-display-en)";
 
 /** 의미 단위 묶음 — 묶음 안에서는 줄바꿈하지 않는다 */
 function Lines({ lines }: { lines: readonly (readonly string[])[] }) {
@@ -60,21 +60,21 @@ export function PriceNotice({
           className="absolute left-0 right-0 top-0 h-px"
           style={{ background: `linear-gradient(90deg, transparent, ${accent}, transparent)` }}
         />
-        <p className="text-[11px] tracking-[0.34em]" style={{ color: accent, fontFamily: DISPLAY }}>
+        <p className="lbl" style={{ color: accent }}>
           {COPY.eyebrow}
         </p>
         <h3
-          className="mt-4 text-[1.35rem] font-semibold leading-snug sm:text-[1.6rem]"
-          style={{ color: text, fontFamily: serif }}
+          className="t3 mt-4"
+          style={{ color: text }}
         >
           {COPY.title}
         </h3>
         <div aria-hidden className="mx-auto my-6 h-px w-10" style={{ background: `${accent}80` }} />
-        <p className="text-[14px] leading-[1.95] sm:text-[15px]" style={{ color: sub, wordBreak: "keep-all" }}>
+        <p className="t6" style={{ color: sub, wordBreak: "keep-all" }}>
           <Lines lines={COPY.lead} />
         </p>
         <p
-          className="mt-5 text-[14px] font-medium leading-[1.95] sm:text-[15px]"
+          className="t6 mt-5"
           style={{ color: accent, wordBreak: "keep-all" }}
         >
           <Lines lines={COPY.note} />
@@ -97,7 +97,7 @@ export function PriceNotice({
             전화 {COPY.tel}
           </a>
         </div>
-        <p className="mt-6 text-[11px] leading-relaxed" style={{ color: sub, opacity: 0.8, wordBreak: "keep-all" }}>
+        <p className="t7 mt-6" style={{ color: sub, opacity: 0.8, wordBreak: "keep-all" }}>
           {COPY.footnote}
         </p>
       </div>
@@ -141,17 +141,17 @@ export function PriceDelta({
         className={`pt-3 text-center ${className}`}
         style={{ borderTop: `1px solid ${accent}30` }}
       >
-        <p className={`text-[10px] ${compact ? "tracking-normal" : "tracking-[0.16em]"}`} style={{ color: sub }}>
+        <p className={`t7 ${compact ? "" : ""}`} style={{ color: sub }}>
           2027.01 예정
         </p>
         <p
-          className={`mt-1 font-semibold ${compact ? "text-[13px]" : "text-[15px]"}`}
-          style={{ color: text, fontFamily: display }}
+          className={`t4 mt-1 ${compact ? "" : ""}`}
+          style={{ color: text }}
         >
           {nextText}
         </p>
         <span
-          className="mt-2 inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-[10px] font-medium"
+          className="t8 mt-2 inline-block whitespace-nowrap rounded-full px-2.5 py-0.5"
           style={{ color: accent, border: `1px solid ${accent}55`, background: `${accent}10` }}
         >
           {save}
@@ -163,7 +163,7 @@ export function PriceDelta({
 
   return (
     <p
-      className={`text-xs leading-relaxed ${variant === "right" ? "text-right" : ""} ${className}`}
+      className={`t7 ${variant === "right" ? "text-right" : ""} ${className}`}
       style={{ color: sub }}
       data-price-update="delta"
     >
