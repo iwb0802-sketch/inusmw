@@ -407,6 +407,19 @@ function ExternalButton({ href, children, variant = "outline" }: { href: string;
   );
 }
 
+/* 실적 숫자: 숫자 / 한글 단위 / 기호(+, %) 분리 표기 */
+function StatText({ value }: { value: string }) {
+  const m = value.match(/^([\d.,]+)([가-힣]*)([+%]*)$/);
+  if (!m) return <>{value}</>;
+  return (
+    <>
+      {m[1]}
+      {m[2] && <span className="stat-unit">{m[2]}</span>}
+      {m[3] && <span className="stat-sym">{m[3]}</span>}
+    </>
+  );
+}
+
 export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [menuPulse, setMenuPulse] = useState(true);
@@ -562,7 +575,7 @@ export default function Home() {
             {trustPoints.map(({ value, label, caption, icon: Icon }) => (
               <article key={label} className="group rounded-[1.4rem] border border-[#d9b86c]/15 bg-[#120f0b] p-4 transition duration-500 hover:-translate-y-1 hover:border-[#d9b86c]/35 sm:rounded-[1.8rem] sm:p-6">
                 <Icon className="h-6 w-6 text-[#9ed4c0]" />
-                <p className="n1 mt-5 text-[#d9b86c]">{value}</p>
+                <p className="stat stat--jz mt-5 text-[#d9b86c]"><StatText value={value} /></p>
                 <h3 className="t3 en mt-2 text-[#fff4d8]">{label}</h3>
                 <p className="t7 mt-4 text-[#d7ccb4]/72">{caption}</p>
               </article>
@@ -604,9 +617,9 @@ export default function Home() {
             <p className="lbl uppercase mb-3" style={{ color: "#d9b86c" }}>Performed Venues</p>
             <div className="inline-flex items-center gap-3">
               <div className="w-8 h-px" style={{ background: "linear-gradient(to right, transparent, #d9b86c)" }} />
-              <span className="n1" style={{ color: "#fff" }}>
+              <span className="stat stat--n1" style={{ color: "#fff" }}>
                 <span style={{ color: "#d9b86c" }}>223</span>
-                <span className="n-sfx" style={{ color: "#9ed4c0" }}>+</span>
+                <span className="stat-sym" style={{ color: "#9ed4c0" }}>+</span>
               </span>
               <div className="w-8 h-px" style={{ background: "linear-gradient(to left, transparent, #d9b86c)" }} />
             </div>
