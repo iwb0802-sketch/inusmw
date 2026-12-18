@@ -117,7 +117,7 @@ const processSteps = [
   { no: "03", title: "신랑입장", body: "밝고 힘 있는 등장" },
   { no: "04", title: "신부입장", body: "감정선이 살아나는 입장" },
   { no: "05", title: "동시입장", body: "두 분이 함께 여는 장면" },
-  { no: "06", title: "개별 입장", body: "신랑·신부 입장곡을 따로 구성" },
+  { no: "06", title: "개별입장", body: "신랑·신부 입장곡을 따로 구성" },
   { no: "07", title: "축가", body: "배우 보컬 중심 축하" },
   { no: "08", title: "행진", body: "마지막 박수까지 연결" },
   { no: "09", title: "이벤트", body: "참여형 장면 별도 설계" },
@@ -1149,14 +1149,14 @@ export default function Home() {
       </main>
 
       <footer className="border-t border-[#d9b86c]/10 bg-[#070604] py-12">
-        <div className="t7 container flex flex-col items-center gap-3 text-center text-[#d7ccb4]/55">
+        <div className="t7 container flex flex-col items-center gap-3 text-center text-[#d7ccb4]/70">
           <p className="font-display text-sm tracking-[0.28em] text-[#fff4d8]">INUS MUSIC</p>
           <p className="lbl uppercase text-[#d9b86c]/70">Premium Musical Wedding</p>
           <div className="mt-3">
             <p>대표자: 신유진 | 사업자번호: 299-90-00178</p>
             <p>사무실 주소: 서울 광진구 자양로 165 4층 | TEL: 02-423-2772</p>
           </div>
-          <p className="mt-2 text-[#d7ccb4]/40">&copy; 2015-2026 INUS MUSIC. All rights reserved.</p>
+          <p className="mt-2 text-[#d7ccb4]/65">&copy; 2015-2026 INUS MUSIC. All rights reserved.</p>
         </div>
       </footer>
     </div>
