@@ -39,8 +39,8 @@ function Lines({ lines }: { lines: readonly (readonly string[])[] }) {
 
 export function PriceNotice({
   accent,
-  text = "#F5EFE6",
-  sub = "rgba(245,239,230,0.6)",
+  text = "#F0EFE9",
+  sub = "rgba(240,239,233,0.70)",
   serif = SERIF,
   className = "",
 }: PUTheme & { className?: string }) {
@@ -51,14 +51,14 @@ export function PriceNotice({
       <div
         className="relative px-6 py-9 text-center sm:px-12 sm:py-12"
         style={{
-          border: `1px solid ${accent}40`,
-          background: `linear-gradient(180deg, ${accent}12 0%, ${accent}05 100%)`,
+          border: "1px solid rgba(240,239,233,0.10)",
+          background: "#16171C",
         }}
       >
         <span
           aria-hidden
           className="absolute left-0 right-0 top-0 h-px"
-          style={{ background: `linear-gradient(90deg, transparent, ${accent}, transparent)` }}
+          style={{ background: "rgba(240,239,233,0.10)" }}
         />
         <p className="lbl" style={{ color: accent }}>
           {COPY.eyebrow}
@@ -69,7 +69,7 @@ export function PriceNotice({
         >
           {COPY.title}
         </h3>
-        <div aria-hidden className="mx-auto my-6 h-px w-10" style={{ background: `${accent}80` }} />
+        <div aria-hidden className="mx-auto my-6 h-px w-10" style={{ background: "rgba(240,239,233,0.10)" }} />
         <p className="t6" style={{ color: sub, wordBreak: "keep-all" }}>
           <Lines lines={COPY.lead} />
         </p>
@@ -85,14 +85,14 @@ export function PriceNotice({
             target="_blank"
             rel="noopener noreferrer"
             className={btn}
-            style={{ background: accent, color: "#0D0E12", border: `1px solid ${accent}` }}
+            style={{ background: "#5BBCB4", color: "#0D0E12", border: "1px solid #5BBCB4" }}
           >
             카카오톡으로 상담하기
           </a>
           <a
             href={`tel:${COPY.tel}`}
             className={btn}
-            style={{ color: accent, border: `1px solid ${accent}66` }}
+            style={{ color: "#F0EFE9", border: "1px solid rgba(240,239,233,0.10)" }}
           >
             전화 {COPY.tel}
           </a>
@@ -116,8 +116,8 @@ export function PriceDelta({
   now,
   next,
   accent,
-  text = "#F5EFE6",
-  sub = "rgba(245,239,230,0.55)",
+  text = "#F0EFE9",
+  sub = "rgba(240,239,233,0.70)",
   display = DISPLAY,
   variant = "stack",
   unit = "won",
@@ -139,7 +139,7 @@ export function PriceDelta({
       <div className="mt-auto w-full pt-4" data-price-update="delta">
       <div
         className={`pt-3 text-center ${className}`}
-        style={{ borderTop: `1px solid ${accent}30` }}
+        style={{ borderTop: "1px solid rgba(240,239,233,0.10)" }}
       >
         <p className={`t7 ${compact ? "" : ""}`} style={{ color: sub }}>
           2027.01 예정
@@ -152,7 +152,7 @@ export function PriceDelta({
         </p>
         <span
           className="t8 mt-2 inline-block whitespace-nowrap rounded-full px-2.5 py-0.5"
-          style={{ color: accent, border: `1px solid ${accent}55`, background: `${accent}10` }}
+          style={{ color: accent, border: "1px solid rgba(240,239,233,0.10)", background: "rgba(240,239,233,0.10)" }}
         >
           {save}
         </span>

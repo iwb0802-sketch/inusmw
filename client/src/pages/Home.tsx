@@ -16,7 +16,7 @@ import ServiceCrossNav from "@/components/brand/ServiceCrossNav";
 import { useEffect, useRef, useState } from "react";
 import { PriceNotice, PriceDelta } from "@/components/brand/PriceUpdate";
 import { MUSICAL_UPDATE, byKey } from "@/data/priceUpdate";
-const PU_MW = { accent: "#d9b86c", text: "#fff4d8", sub: "rgba(215,204,180,0.62)", serif: "var(--font-serif-kr)", display: "var(--font-display-en)" };
+const PU_MW = { accent: "#C9A96E", text: "#F0EFE9", sub: "rgba(215,204,180,0.62)", serif: "var(--font-serif-kr)", display: "var(--font-display-en)" };
 
 import {
   Award,
@@ -93,12 +93,12 @@ const venueVideos: VenueVideo[] = [
 ];
 
 const venueTheme: VenueVideoTheme = {
-  accent: "#d9b86c",
-  text: "#fff4d8",
+  accent: "#C9A96E",
+  text: "#F0EFE9",
   muted: "rgba(255,244,216,0.58)",
   cardBg: "#14100b",
-  border: "rgba(217,184,108,0.16)",
-  borderHover: "rgba(217,184,108,0.42)",
+  border: "rgba(240,239,233,0.10)",
+  borderHover: "rgba(91,188,180,0.50)",
   serif: "var(--font-serif-kr)",
   radius: "1.5rem",
   tint: "rgba(13,10,7,0.6)",
@@ -309,8 +309,8 @@ function YtThumbnail({ embedSrc, thumb, title }: { embedSrc: string; thumb: stri
     <button type="button" className="group relative h-full w-full" onClick={() => setPlaying(true)} aria-label={`${title} 재생`}>
       <img src={thumb} alt={title} className="h-full w-full object-cover" onError={(e) => { (e.target as HTMLImageElement).src = thumb.replace("maxresdefault", "hqdefault"); }} />
       <div className="absolute inset-0 bg-black/30 transition group-hover:bg-black/20" />
-      <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex h-14 w-14 items-center justify-center rounded-full bg-red-600 shadow-lg transition group-hover:scale-110 sm:h-16 sm:w-16">
-        <svg className="h-6 w-6 translate-x-0.5 text-white sm:h-7 sm:w-7" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex h-14 w-14 items-center justify-center rounded-full bg-red-600  transition group-hover:scale-110 sm:h-16 sm:w-16">
+        <svg className="h-6 w-6 translate-x-0.5 text-[#F0EFE9] sm:h-7 sm:w-7" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
       </span>
     </button>
   );
@@ -329,8 +329,8 @@ function NaverThumbnail({ src, title }: { src: string; title: string }) {
         <img src={thumb} alt={title} className="h-full w-full object-cover" onError={() => setPlaying(true)} />
       </div>
       <div className="absolute inset-0 bg-black/30 transition group-hover:bg-black/20" />
-      <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex h-14 w-14 items-center justify-center rounded-full bg-red-600 shadow-lg transition group-hover:scale-110 sm:h-12 sm:w-12">
-        <svg className="h-6 w-6 translate-x-0.5 text-white sm:h-5 sm:w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex h-14 w-14 items-center justify-center rounded-full bg-red-600  transition group-hover:scale-110 sm:h-12 sm:w-12">
+        <svg className="h-6 w-6 translate-x-0.5 text-[#F0EFE9] sm:h-5 sm:w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
       </span>
     </button>
   );
@@ -352,7 +352,7 @@ function SectionTitle({
   return (
     <div className={align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}>
       {kicker ? <p className="section-kicker">{kicker}</p> : null}
-      <h2 className={`t2 en mt-4 text-[#fff4d8] ${compact ? "" : ""}`}>
+      <h2 className={`t2 en mt-4 text-[#F0EFE9] ${compact ? "" : ""}`}>
         {title.includes("\n") ? title.split("\n").map((line, index, lines) => (
           <span key={`${line}-${index}`} className="block">
             {line}
@@ -360,7 +360,7 @@ function SectionTitle({
         )) : title}
       </h2>
       {description ? (
-        <p className="t5 mx-auto mt-5 max-w-2xl text-[#d7ccb4]/78">
+        <p className="t5 mx-auto mt-5 max-w-2xl text-[rgba(240,239,233,0.70)]">
           {description.split("\n").map((line, index, lines) => (
             <span key={`${line}-${index}`} className="block sm:inline">
               {line}
@@ -376,8 +376,8 @@ function SectionTitle({
 function ConsultationButton({ children, variant = "mint" }: { children: string; variant?: "mint" | "outline" }) {
   const className =
     variant === "mint"
-      ? "w-full rounded-lg border border-[#9ed4c0] bg-[#9ed4c0] px-5 py-4 text-sm font-bold text-[#0d2a24] transition hover:bg-[#b2ddd2] hover:border-[#b2ddd2] sm:w-auto sm:px-7 sm:py-6 sm:text-base"
-      : "w-full rounded-lg border border-[#d9b86c]/48 bg-[#0f0b08]/70 px-5 py-4 text-sm font-bold text-[#f8edd4] hover:border-[#d9b86c]/75 hover:bg-[#d9b86c]/10 hover:text-white sm:w-auto sm:px-7 sm:py-6 sm:text-base";
+      ? "w-full rounded-lg border border-[#5BBCB4] bg-[#5BBCB4] px-5 py-4 text-sm font-bold text-[#0D0E12] transition hover:bg-[#5BBCB4] hover:border-[#5BBCB4] sm:w-auto sm:px-7 sm:py-6 sm:text-base"
+      : "w-full rounded-lg border border-[rgba(240,239,233,0.10)] bg-[#0f0b08]/70 px-5 py-4 text-sm font-bold text-[#F0EFE9] hover:border-[#5BBCB4]/60 hover:bg-[#5BBCB4]/10 hover:text-white sm:w-auto sm:px-7 sm:py-6 sm:text-base";
 
   return (
     <Button asChild type="button" size="lg" variant={variant === "mint" ? "default" : "outline"} className={className}>
@@ -396,8 +396,8 @@ function ExternalButton({ href, children, variant = "outline" }: { href: string;
       variant={variant === "mint" ? "default" : "outline"}
       className={
         variant === "mint"
-          ? "b1 rounded-lg border border-[#d9b86c] bg-transparent px-6 py-5 text-white hover:bg-[#d9b86c]/10 hover:text-white"
-          : "b1 rounded-lg border border-[#d9b86c]/40 bg-transparent px-6 py-5 text-[#f8edd4] hover:border-[#d9b86c]/70 hover:text-white"
+          ? "b1 rounded-lg border border-[rgba(240,239,233,0.10)] bg-transparent px-6 py-5 text-[#F0EFE9] hover:bg-[#5BBCB4]/10 hover:text-[#F0EFE9]"
+          : "b1 rounded-lg border border-[rgba(240,239,233,0.10)] bg-transparent px-6 py-5 text-[#F0EFE9] hover:border-[#5BBCB4]/70 hover:text-[#F0EFE9]"
       }
     >
       <a href={href} target="_blank" rel="noreferrer">
@@ -443,19 +443,19 @@ export default function Home() {
   const [castProfilesOpen, setCastProfilesOpen] = useState(false);
 
   return (
-    <div className="svc-page min-h-screen bg-[#090806] text-[#f8edd4]">
+    <div className="svc-page min-h-screen bg-[#090806] text-[#F0EFE9]">
       <InusCardPopup />
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-[#d9b86c]/10 bg-[#090806]/80 backdrop-blur-xl">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-[rgba(240,239,233,0.10)] bg-[#090806]/80 backdrop-blur-xl">
         <div className="container relative flex h-[4.75rem] items-center justify-between py-4 pr-24 lg:pr-0">
           <a href="#top" className="flex min-w-0 items-center gap-2.5 sm:gap-3" aria-label="이너스뮤직 뮤지컬웨딩 홈으로 이동">
             <span className="min-w-0">
-              <span className="block truncate font-display text-base font-semibold tracking-[0.18em] text-[#f8edd4] sm:text-lg sm:tracking-[0.24em] md:text-xl">INUS MUSIC</span>
-              <span className="block truncate text-xs font-semibold tracking-[0.2em] text-[#9ed4c0] sm:tracking-[0.28em]">MUSICAL WEDDING</span>
+              <span className="block truncate font-display text-base font-semibold tracking-[0.18em] text-[#F0EFE9] sm:text-lg sm:tracking-[0.24em] md:text-xl">INUS MUSIC</span>
+              <span className="block truncate text-xs font-semibold tracking-[0.2em] text-[#5BBCB4] sm:tracking-[0.28em]">MUSICAL WEDDING</span>
             </span>
           </a>
-          <nav className="b3 hidden items-center gap-7 text-[#d7ccb4]/76 lg:flex">
+          <nav className="b3 hidden items-center gap-7 text-[rgba(240,239,233,0.70)] lg:flex">
             {navItems.map(([label, href]) => (
-              <a key={label} href={href} className="b3 transition hover:text-[#9ed4c0]">
+              <a key={label} href={href} className="b3 transition hover:text-[#5BBCB4]">
                 {label}
               </a>
             ))}
@@ -464,13 +464,13 @@ export default function Home() {
               <button
                 type="button"
                 onClick={() => setServiceDropdownOpen((v) => !v)}
-                className="b3 flex items-center gap-1 transition hover:text-[#9ed4c0]"
+                className="b3 flex items-center gap-1 transition hover:text-[#5BBCB4]"
               >
                 서비스
                 <svg className={`h-3.5 w-3.5 transition-transform duration-200 ${serviceDropdownOpen ? "rotate-180" : ""}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M6 9l6 6 6-6"/></svg>
               </button>
               {serviceDropdownOpen && (
-                <div className="absolute left-1/2 top-full mt-2 w-44 -translate-x-1/2 rounded-xl border border-[#d9b86c]/20 bg-[#0d0a07]/96 py-1.5 shadow-[0_16px_40px_rgba(0,0,0,0.45)] backdrop-blur-xl">
+                <div className="absolute left-1/2 top-full mt-2 w-44 -translate-x-1/2 rounded-xl border border-[rgba(240,239,233,0.10)] bg-[#0d0a07]/96 py-1.5  ">
                   {serviceDropdownItems.map((item) => (
                     <a
                       key={item.label}
@@ -478,10 +478,10 @@ export default function Home() {
                       target="_blank"
                       rel="noreferrer"
                       onClick={() => setServiceDropdownOpen(false)}
-                      className="b3 flex items-center gap-1.5 px-4 py-2.5 text-[#d7ccb4]/80 transition hover:bg-[#d9b86c]/10 hover:text-[#9ed4c0]"
+                      className="b3 flex items-center gap-1.5 px-4 py-2.5 text-[rgba(240,239,233,0.70)] transition hover:bg-[#5BBCB4]/10 hover:text-[#5BBCB4]"
                     >
                       {item.label}
-                      {item.isNew ? <span className="t8 rounded-full bg-[#d9b86c]/20 px-1.5 py-0.5 text-[#d9b86c]">NEW</span> : null}
+                      {item.isNew ? <span className="t8 rounded-full bg-[#5BBCB4]/20 px-1.5 py-0.5 text-[#5BBCB4]">NEW</span> : null}
                     </a>
                   ))}
                 </div>
@@ -490,7 +490,7 @@ export default function Home() {
           </nav>
           <button
             type="button"
-            className={`t8 absolute right-4 top-1/2 inline-flex h-11 -translate-y-1/2 items-center justify-center gap-1.5 rounded-full border border-[#d9b86c]/50 bg-transparent px-3.5 text-white backdrop-blur transition hover:border-[#d9b86c]/80 hover:bg-[#d9b86c]/10 lg:hidden ${menuPulse ? 'animate-[menuPulse_0.8s_ease-in-out_3]' : ''}`}
+            className={`t8 absolute right-4 top-1/2 inline-flex h-11 -translate-y-1/2 items-center justify-center gap-1.5 rounded-full border border-[rgba(240,239,233,0.10)] bg-transparent px-3.5 text-[#F0EFE9]  transition hover:border-[#5BBCB4]/80 hover:bg-[#5BBCB4]/10 lg:hidden ${menuPulse ? 'animate-[menuPulse_0.8s_ease-in-out_3]' : ''}`}
             aria-label="모바일 메뉴 열기"
             aria-expanded={mobileMenuOpen}
             onClick={() => setMobileMenuOpen((open) => !open)}
@@ -501,14 +501,14 @@ export default function Home() {
         </div>
         {mobileMenuOpen ? (
           <div className="lg:hidden">
-            <div className="border-t border-[#d9b86c]/10 bg-[#090806]/96 px-4 pb-5 pt-3 shadow-[0_22px_50px_rgba(0,0,0,0.36)] backdrop-blur-xl">
+            <div className="border-t border-[rgba(240,239,233,0.10)] bg-[#090806]/96 px-4 pb-5 pt-3  ">
               <nav className="grid grid-cols-3 gap-2" aria-label="모바일 주요 메뉴">
                 {navItems.map(([label, href]) => (
                   <a
                     key={label}
                     href={href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="b1 rounded-full border border-[#d9b86c]/18 bg-[#120f0b]/88 px-3 py-3 text-center text-[#fff4d8] transition hover:border-[#d9b86c]/45 hover:bg-[#d9b86c]/10 hover:text-[#e8f5ef]"
+                    className="b1 rounded-full border border-[rgba(240,239,233,0.10)] bg-[#120f0b]/88 px-3 py-3 text-center text-[#F0EFE9] transition hover:border-[#5BBCB4]/45 hover:bg-[#5BBCB4]/10 hover:text-[#e8f5ef]"
                   >
                     {label}
                   </a>
@@ -521,10 +521,10 @@ export default function Home() {
                     target="_blank"
                     rel="noreferrer"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="b1 relative rounded-full border border-[#d9b86c]/18 bg-[#100c08]/88 px-3 py-3 text-center text-[#9ed4c0]/80 transition hover:border-[#d9b86c]/45 hover:bg-[#d9b86c]/10 hover:text-[#e8f5ef]"
+                    className="b1 relative rounded-full border border-[rgba(240,239,233,0.10)] bg-[#100c08]/88 px-3 py-3 text-center text-[#5BBCB4]/80 transition hover:border-[#5BBCB4]/45 hover:bg-[#5BBCB4]/10 hover:text-[#e8f5ef]"
                   >
                     {item.label}
-                    {item.isNew ? <span className="t8 absolute -right-1 -top-1 rounded-full bg-[#d9b86c] px-1.5 py-0.5 text-[#0d0a07]">NEW</span> : null}
+                    {item.isNew ? <span className="t8 absolute -right-1 -top-1 rounded-full bg-[#C9A96E] px-1.5 py-0.5 text-[#0d0a07]">NEW</span> : null}
                   </a>
                 ))}
               </nav>
@@ -539,45 +539,44 @@ export default function Home() {
             <img src={heroImage} alt="블랙과 골드 조명 아래 완성되는 프리미엄 뮤지컬웨딩 무대" className="h-full w-full object-cover object-[center_40%] sm:object-center" />
             <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,10,4,0.87)_0%,rgba(40,20,8,0.44)_40%,rgba(40,20,8,0.48)_60%,rgba(18,10,4,0.92)_100%)]" />
             <div className="absolute inset-0 bg-[rgba(55,25,8,0.18)] mix-blend-multiply" />
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(217,184,108,0.10),transparent_50%),radial-gradient(circle_at_50%_20%,rgba(217,184,108,0.12),transparent_40%)]" />
           </div>
 
           <div className="container relative z-10 flex min-h-[calc(100svh-6rem)] flex-col items-center justify-center gap-8 px-5 py-14 text-center sm:gap-8 sm:py-8">
             <div className="animate-rise-in max-w-4xl">
-              <div className="t7 mx-auto inline-flex max-w-full items-center gap-2 rounded-full border border-[#d9b86c]/35 bg-[#0f0b08]/50 px-3 py-2 text-[#e8f5ef] backdrop-blur min-[360px]:text-xs sm:gap-3 sm:px-4">
+              <div className="t7 mx-auto inline-flex max-w-full items-center gap-2 rounded-full border border-[rgba(240,239,233,0.10)] bg-[#0f0b08]/50 px-3 py-2 text-[#e8f5ef]  min-[360px]:text-xs sm:gap-3 sm:px-4">
                 <span className="whitespace-nowrap">신랑신부가 주인공이 되는 프리미엄 뮤지컬웨딩</span>
               </div>
-              <h1 className="t1 mt-6 text-[#fff8e7] min-[360px]:text-3xl">
+              <h1 className="t1 mt-6 text-[#F0EFE9] min-[360px]:text-3xl">
                 결혼식이,{" "}
                 <span className="block gold-text">한 편의 공연이 됩니다</span>
               </h1>
-              <p className="t5 mx-auto mt-5 max-w-2xl text-[#e8dcc1]/84 min-[360px]:text-sm">
+              <p className="t5 mx-auto mt-5 max-w-2xl text-[#F0EFE9]/84 min-[360px]:text-sm">
                 <span className="block sm:inline">이너스뮤직은 노래와 안무, 진행까지</span>{" "}
                 <span className="block sm:inline">하나의 완성된 서사로 예식을 만듭니다.</span>
               </p>
               <div className="mt-7 flex w-full max-w-md flex-col items-center justify-center gap-3 sm:mt-8 sm:max-w-none sm:flex-row sm:gap-4">
                 <ConsultationButton>카카오톡 상담</ConsultationButton>
-                <Button asChild size="lg" className="b1 w-full rounded-lg border border-[#d9b86c] bg-transparent px-5 py-4 text-white transition hover:bg-[#d9b86c]/10 hover:text-white sm:w-auto sm:px-7 sm:py-6">
+                <Button asChild size="lg" className="b1 w-full rounded-lg border border-[rgba(240,239,233,0.10)] bg-transparent px-5 py-4 text-[#F0EFE9] transition hover:bg-[#5BBCB4]/10 hover:text-[#F0EFE9] sm:w-auto sm:px-7 sm:py-6">
                   <a href="#details">자세한 내용 보기</a>
                 </Button>
               </div>
               <HeroProof pricingHref="#pricing" className="mt-6 sm:mt-8" />
             </div>
           </div>
-          <a href="#details" className="b2 absolute bottom-7 left-1/2 z-20 hidden -translate-x-1/2 flex-col items-center gap-3 uppercase text-[#d9b86c]/75 transition hover:text-[#d9b86c]" aria-label="아래 내용으로 스크롤">
+          <a href="#details" className="b2 absolute bottom-7 left-1/2 z-20 hidden -translate-x-1/2 flex-col items-center gap-3 uppercase text-[#5BBCB4]/75 transition hover:text-[#5BBCB4]" aria-label="아래 내용으로 스크롤">
             <span>Scroll</span>
-            <span className="relative h-11 w-px overflow-hidden bg-[#d9b86c]/25 after:absolute after:left-0 after:top-0 after:h-5 after:w-px after:animate-[scrollCue_1.8s_ease-in-out_infinite] after:bg-[#d9b86c]" />
+            <span className="relative h-11 w-px overflow-hidden bg-[rgba(240,239,233,0.10)] after:absolute after:left-0 after:top-0 after:h-5 after:w-px after:animate-[scrollCue_1.8s_ease-in-out_infinite] after:bg-[rgba(240,239,233,0.10)]" />
           </a>
         </section>
 
-        <section id="details" className="scroll-mt-24 border-y border-[#d9b86c]/10 bg-[#0d0a07] py-10">
+        <section id="details" className="scroll-mt-24 border-y border-[rgba(240,239,233,0.10)] bg-[#0d0a07] py-10">
           <div className="container grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {trustPoints.map(({ value, label, caption, icon: Icon }) => (
-              <article key={label} className="group rounded-[1.4rem] border border-[#d9b86c]/15 bg-[#120f0b] p-4 transition duration-500 hover:-translate-y-1 hover:border-[#d9b86c]/35 sm:rounded-[1.8rem] sm:p-6">
-                <Icon className="h-6 w-6 text-[#9ed4c0]" />
-                <p className="stat stat--jz mt-5 text-[#d9b86c]"><StatText value={value} /></p>
-                <h3 className="t3 en mt-2 text-[#fff4d8]">{label}</h3>
-                <p className="t7 mt-4 text-[#d7ccb4]/72">{caption}</p>
+              <article key={label} className="group rounded-[1.4rem] border border-[rgba(240,239,233,0.10)] bg-[#120f0b] p-4 transition duration-500 hover:-translate-y-1 hover:border-[#5BBCB4]/35 sm:rounded-[1.8rem] sm:p-6">
+                <Icon className="h-6 w-6 text-[#5BBCB4]" />
+                <p className="stat stat--jz mt-5 text-[#C9A96E]"><StatText value={value} /></p>
+                <h3 className="t3 en mt-2 text-[#F0EFE9]">{label}</h3>
+                <p className="t7 mt-4 text-[rgba(240,239,233,0.70)]">{caption}</p>
               </article>
             ))}
           </div>
@@ -586,11 +585,11 @@ export default function Home() {
         <section id="story" className="relative overflow-hidden py-20 md:py-28">
           <div className="absolute right-0 top-0 h-full w-1/2 opacity-10" style={{ backgroundImage: `url(${patternImage})`, backgroundSize: "cover" }} />
           <div className="container relative z-10 grid items-center gap-12 lg:grid-cols-[0.92fr_1.08fr]">
-            <div className="relative overflow-hidden rounded-[2.5rem] border border-[#d9b86c]/20 bg-[#100d0a] p-4 shadow-2xl shadow-black/40">
+            <div className="relative overflow-hidden rounded-[2.5rem] border border-[rgba(240,239,233,0.10)] bg-[#100d0a] p-4  ">
               <img src={microphoneImage} alt="골드 톤 마이크 디테일" className="h-[28rem] w-full rounded-[2rem] object-cover" />
-              <div className="absolute bottom-8 left-8 right-8 rounded-[1.4rem] border border-white/12 bg-black/55 p-5 backdrop-blur-md">
-                <p className="t3 text-[#fff4d8]"><span className="block sm:inline">주인공은 배우가 아니라</span> <span className="block sm:inline">두 분입니다.</span></p>
-                <p className="t7 mt-3 text-[#d7ccb4]/78">예식의 품격에 맞춰 공연의 화려함을 섬세하게 조율합니다.</p>
+              <div className="absolute bottom-8 left-8 right-8 rounded-[1.4rem] border border-[rgba(240,239,233,0.10)] bg-black/55 p-5 ">
+                <p className="t3 text-[#F0EFE9]"><span className="block sm:inline">주인공은 배우가 아니라</span> <span className="block sm:inline">두 분입니다.</span></p>
+                <p className="t7 mt-3 text-[rgba(240,239,233,0.70)]">예식의 품격에 맞춰 공연의 화려함을 섬세하게 조율합니다.</p>
               </div>
             </div>
             <div>
@@ -601,9 +600,9 @@ export default function Home() {
               />
               <div className="mt-9 space-y-4">
                 {concerns.map(([question, answer]) => (
-                  <div key={question} className="rounded-[1.5rem] border border-[#d9b86c]/15 bg-[#120f0b]/88 p-5">
-                    <p className="t3 text-[#fff4d8]">“{question}”</p>
-                    <p className="t6 mt-3 text-[#d7ccb4]/75">{answer}</p>
+                  <div key={question} className="rounded-[1.5rem] border border-[rgba(240,239,233,0.10)] bg-[#120f0b]/88 p-5">
+                    <p className="t3 text-[#F0EFE9]">“{question}”</p>
+                    <p className="t6 mt-3 text-[rgba(240,239,233,0.70)]">{answer}</p>
                   </div>
                 ))}
               </div>
@@ -612,22 +611,22 @@ export default function Home() {
         </section>
 
         {/* ── Performed Venues ── */}
-        <section className="py-10 overflow-hidden" style={{ backgroundColor: "#0a0a0a", borderTop: "1px solid rgba(217,184,108,0.12)", borderBottom: "1px solid rgba(217,184,108,0.12)" }}>
+        <section className="py-10 overflow-hidden" style={{ backgroundColor: "#0D0E12", borderTop: "1px solid rgba(240,239,233,0.10)", borderBottom: "1px solid rgba(240,239,233,0.10)" }}>
           <div className="text-center mb-6">
-            <p className="lbl uppercase mb-3" style={{ color: "#d9b86c" }}>Performed Venues</p>
+            <p className="lbl uppercase mb-3" style={{ color: "#C9A96E" }}>Performed Venues</p>
             <div className="inline-flex items-center gap-3">
-              <div className="w-8 h-px" style={{ background: "linear-gradient(to right, transparent, #d9b86c)" }} />
+              <div className="w-8 h-px" style={{ background: "rgba(240,239,233,0.10)" }} />
               <span className="stat stat--n1" style={{ color: "#fff" }}>
-                <span style={{ color: "#d9b86c" }}>223</span>
-                <span className="stat-sym" style={{ color: "#9ed4c0" }}>+</span>
+                <span style={{ color: "#C9A96E" }}>223</span>
+                <span className="stat-sym" style={{ color: "#5BBCB4" }}>+</span>
               </span>
-              <div className="w-8 h-px" style={{ background: "linear-gradient(to left, transparent, #d9b86c)" }} />
+              <div className="w-8 h-px" style={{ background: "rgba(240,239,233,0.10)" }} />
             </div>
             <p className="t7 mt-2" style={{ color: "rgba(255,255,255,0.4)" }}>진행 웨딩홀 · 호텔</p>
           </div>
           <div className="relative">
-            <div className="absolute left-0 top-0 bottom-0 w-20 z-10 pointer-events-none" style={{ background: "linear-gradient(to right, #0a0a0a, transparent)" }} />
-            <div className="absolute right-0 top-0 bottom-0 w-20 z-10 pointer-events-none" style={{ background: "linear-gradient(to left, #0a0a0a, transparent)" }} />
+            <div className="absolute left-0 top-0 bottom-0 w-20 z-10 pointer-events-none" style={{ background: "linear-gradient(to right, #0D0E12, transparent)" }} />
+            <div className="absolute right-0 top-0 bottom-0 w-20 z-10 pointer-events-none" style={{ background: "linear-gradient(to left, #0D0E12, transparent)" }} />
             <style>{`
               @keyframes mw-marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
               @keyframes mw-marquee2 { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
@@ -638,14 +637,14 @@ export default function Home() {
             <div className="mw-marquee-track mb-3">
               {[...["공항컨벤션","구로명품웨딩프로포즈","곤자가컨벤션","국회사랑재","공군회관","규수당","그랜드컨벤션센타","글래드호텔","대림펠리체아트홀","그랜드힐튼서울호텔","국방컨벤션","그랜드하얏트서울호텔","그라치아웨딩컨벤션","강북웨딩피에스타귀족","궁전회관","고려플라자","경남호텔","강동웨딩KDW","가든파이브웨딩컨벤션","가천컨벤션","강남S컨벤션","동서울웨드빌","광명역사웨딩홀","강남라루체","구리중학교","광주중앙교회","경기교총웨딩컨벤션","그래머시코엑스","노보텔앰배서더","남산예술원","누리시아","노빌리티웨딩","노체웨딩홀(인천)","나인트리컨벤션","더뉴컨벤션","더채플앳웨스트","더브릴리에","더빅토리아웨딩파티","더이스턴하우스","더모임DMC타워웨딩","더에스비웨딩컨벤션","더모스트웨딩홀","더리버사이드호텔","더바인","더케이호텔","더포레","더프리마베라","더화이트베일","디노체컨벤션","다온플라츠컨벤션","더블레스컨벤션","더웨딩컨벤션","더다이닝호수","더베네치아","더컨벤션","대구파라다이스호텔","대구인터불고호텔","동두천컨벤션홀","대구뉴욕뉴욕","더프라미스","더플라자호텔","대구노비아갈라","대검찰청","더청담","더휴","로프트가든","라마다서울호텔","라마다서울신도림호텔","루나미엘레","라무르웨딩홀","루벨","런던웨딩프라자","라까사호텔","레노스블랑쉬","라온드베뉴","롯데호텔월드","루이비스컨벤션","르벨상스호텔","라비아컨벤션","르와지르호텔","리베라호텔","라플레이스","메이필드호텔","메리골드호텔","마린아일랜드","메모리스클래식","마리앤코(서울역)","명동라루체","미란다호텔(이천)","뮤지엄웨딩홀","마켓오","베뉴지웨딩컨벤션","보타닉파크웨딩","블리스웨딩컨벤션","베스트웨스턴프리미어구로호텔","보벨르웨딩컨벤션","베스트웨스턴프리미어서울가든호텔","백악관웨딩문화원","베라카채플웨딩홀","베르가모","보통드로제","반포원","보테가마지오","백석더테라스웨딩홀","부천영웨딩홀"], ...["공항컨벤션","구로명품웨딩프로포즈","곤자가컨벤션","국회사랑재","공군회관","규수당","그랜드컨벤션센타","글래드호텔","대림펠리체아트홀","그랜드힐튼서울호텔","국방컨벤션","그랜드하얏트서울호텔","그라치아웨딩컨벤션","강북웨딩피에스타귀족","궁전회관","고려플라자","경남호텔","강동웨딩KDW","가든파이브웨딩컨벤션","가천컨벤션","강남S컨벤션","동서울웨드빌","광명역사웨딩홀","강남라루체","구리중학교","광주중앙교회","경기교총웨딩컨벤션","그래머시코엑스","노보텔앰배서더","남산예술원","누리시아","노빌리티웨딩","노체웨딩홀(인천)","나인트리컨벤션","더뉴컨벤션","더채플앳웨스트","더브릴리에","더빅토리아웨딩파티","더이스턴하우스","더모임DMC타워웨딩","더에스비웨딩컨벤션","더모스트웨딩홀","더리버사이드호텔","더바인","더케이호텔","더포레","더프리마베라","더화이트베일","디노체컨벤션","다온플라츠컨벤션","더블레스컨벤션","더웨딩컨벤션","더다이닝호수","더베네치아","더컨벤션","대구파라다이스호텔","대구인터불고호텔","동두천컨벤션홀","대구뉴욕뉴욕","더프라미스","더플라자호텔","대구노비아갈라","대검찰청","더청담","더휴","로프트가든","라마다서울호텔","라마다서울신도림호텔","루나미엘레","라무르웨딩홀","루벨","런던웨딩프라자","라까사호텔","레노스블랑쉬","라온드베뉴","롯데호텔월드","루이비스컨벤션","르벨상스호텔","라비아컨벤션","르와지르호텔","리베라호텔","라플레이스","메이필드호텔","메리골드호텔","마린아일랜드","메모리스클래식","마리앤코(서울역)","명동라루체","미란다호텔(이천)","뮤지엄웨딩홀","마켓오","베뉴지웨딩컨벤션","보타닉파크웨딩","블리스웨딩컨벤션","베스트웨스턴프리미어구로호텔","보벨르웨딩컨벤션","베스트웨스턴프리미어서울가든호텔","백악관웨딩문화원","베라카채플웨딩홀","베르가모","보통드로제","반포원","보테가마지오","백석더테라스웨딩홀","부천영웨딩홀"]].map((v, i) => (
                 <span key={i} className="t7 flex items-center gap-4 px-5 whitespace-nowrap" style={{ color: "rgba(255,255,255,0.45)" }}>
-                  {v}<span style={{ color: "#d9b86c", opacity: 0.4 }}>✦</span>
+                  {v}<span style={{ color: "#C9A96E", opacity: 0.4 }}>✦</span>
                 </span>
               ))}
             </div>
             <div className="mw-marquee-track2">
               {[...["세븐스프링스(목동점)","쉐라톤서울디큐브시티호텔","신도림S컨벤션","상암봄날의정원","스칼라티움(상암)","스탠포드호텔","샤이닝스톤웨딩홀","세상의모든아침","썬프라자웨딩홀","서울여성플라자웨딩홀","서울대교수회관","서울대연구공원컨벤션","쉐라톤서울팔래스호텔","세종대왕기념관웨딩홀","스타시티아트홀","씨어터웨딩프라하","시그니엘서울호텔","수원라마다호텔","선한목자교회","세이웨딩홀(평택)","설악웨딩타운(충남)","세종호텔","수원영통스칼라티움","스카이컨벤션웨딩홀(춘천)","송도센트럴파크호텔(인천)","소소한풍경","신라호텔","양천리더스클럽","웨스턴베니비스","웨딩시티","유앤아이웨딩홀","이룸웨딩컨벤션","63컨벤션센터","아모리스(타임스퀘어)","여의도웨딩컨벤션","웨딩그룹위더스","웨딩여율리","아르테스웨딩","연세플라자","엔티움","용산아이컨벤션","육군회관","엘타워","아이윌웨딩홀","아펠가모","엘루체컨벤션","에디스웨딩컨벤션","웨딩스퀘어","웨딩헤너스","H스퀘어","워커힐호텔","어린이회관려움웨딩홀","웨딩부띠크르블랑","이스턴베니비스","올림픽파크텔","SD웨딩","오월컨벤션(남양주)","Y타워컨벤션","오페르타웨딩홀","인터콘티넨탈호텔","일비노로소","안양더그레이스켈리","인천계산CN천년웨딩홀","AW컨벤션(안산)","AW컨벤션(부암동)","의정부낙원웨딩홀","원주오크밸리리조트","아르델웨딩홀(서산)","이천고려웨딩홀","웨딩제이(의정부)","원천교회","MJ컨벤션","엠팰리스","오페라컨벤션(원주)","오드니엘웨딩홀(분당)","아벤티움","양재시민의숲","아무르웨딩컨벤션","엠플러스웨딩홀","앤유하우스","지밸리컨벤션","정협탑웨딩홀시티","제이오스티엘","JK아트컨벤션","전경련플라자","J타워웨딩","JW컨벤션웨딩홀","JJ웨딩컨벤션(일산)","전주엔타워베일리호텔","GD컨벤션","충주더베이스호텔","청담웨딩홀","청주더빈컨벤션","채원웨딩홀(인천)","K컨벤션","KBS웨딩홀","켄싱턴호텔","콘래드서울호텔","KW컨벤션웨딩홀","K미디어웨딩컨벤션","코리아디자인센터","컨벤션웨딩홀(거창)","탑웨딩타운(경북김천)","프라디아","플로팅아일랜드","피제이호텔","푸르미르호텔(수원)","평창농협예식장","파티오나인","호텔베르누이","해군호텔W웨딩홀","한국교총MW컨벤션","호텔JW메리어트","한스갤러리","한강호텔웨딩홀","행복한웨딩홀(충남)","호서웨딩홀(충남)","하얏트호텔"], ...["세븐스프링스(목동점)","쉐라톤서울디큐브시티호텔","신도림S컨벤션","상암봄날의정원","스칼라티움(상암)","스탠포드호텔","샤이닝스톤웨딩홀","세상의모든아침","썬프라자웨딩홀","서울여성플라자웨딩홀","서울대교수회관","서울대연구공원컨벤션","쉐라톤서울팔래스호텔","세종대왕기념관웨딩홀","스타시티아트홀","씨어터웨딩프라하","시그니엘서울호텔","수원라마다호텔","선한목자교회","세이웨딩홀(평택)","설악웨딩타운(충남)","세종호텔","수원영통스칼라티움","스카이컨벤션웨딩홀(춘천)","송도센트럴파크호텔(인천)","소소한풍경","신라호텔","양천리더스클럽","웨스턴베니비스","웨딩시티","유앤아이웨딩홀","이룸웨딩컨벤션","63컨벤션센터","아모리스(타임스퀘어)","여의도웨딩컨벤션","웨딩그룹위더스","웨딩여율리","아르테스웨딩","연세플라자","엔티움","용산아이컨벤션","육군회관","엘타워","아이윌웨딩홀","아펠가모","엘루체컨벤션","에디스웨딩컨벤션","웨딩스퀘어","웨딩헤너스","H스퀘어","워커힐호텔","어린이회관려움웨딩홀","웨딩부띠크르블랑","이스턴베니비스","올림픽파크텔","SD웨딩","오월컨벤션(남양주)","Y타워컨벤션","오페르타웨딩홀","인터콘티넨탈호텔","일비노로소","안양더그레이스켈리","인천계산CN천년웨딩홀","AW컨벤션(안산)","AW컨벤션(부암동)","의정부낙원웨딩홀","원주오크밸리리조트","아르델웨딩홀(서산)","이천고려웨딩홀","웨딩제이(의정부)","원천교회","MJ컨벤션","엠팰리스","오페라컨벤션(원주)","오드니엘웨딩홀(분당)","아벤티움","양재시민의숲","아무르웨딩컨벤션","엠플러스웨딩홀","앤유하우스","지밸리컨벤션","정협탑웨딩홀시티","제이오스티엘","JK아트컨벤션","전경련플라자","J타워웨딩","JW컨벤션웨딩홀","JJ웨딩컨벤션(일산)","전주엔타워베일리호텔","GD컨벤션","충주더베이스호텔","청담웨딩홀","청주더빈컨벤션","채원웨딩홀(인천)","K컨벤션","KBS웨딩홀","켄싱턴호텔","콘래드서울호텔","KW컨벤션웨딩홀","K미디어웨딩컨벤션","코리아디자인센터","컨벤션웨딩홀(거창)","탑웨딩타운(경북김천)","프라디아","플로팅아일랜드","피제이호텔","푸르미르호텔(수원)","평창농협예식장","파티오나인","호텔베르누이","해군호텔W웨딩홀","한국교총MW컨벤션","호텔JW메리어트","한스갤러리","한강호텔웨딩홀","행복한웨딩홀(충남)","호서웨딩홀(충남)","하얏트호텔"]].map((v, i) => (
                 <span key={i} className="t7 flex items-center gap-4 px-5 whitespace-nowrap" style={{ color: "rgba(255,255,255,0.45)" }}>
-                  {v}<span style={{ color: "#9ed4c0", opacity: 0.4 }}>✦</span>
+                  {v}<span style={{ color: "#5BBCB4", opacity: 0.4 }}>✦</span>
                 </span>
               ))}
             </div>
@@ -664,24 +663,24 @@ export default function Home() {
               <VenueVideoGallery videos={venueVideos} theme={venueTheme} />
             </div>
 
-            <div className="mt-10 border-t border-[#d9b86c]/12 pt-8">
+            <div className="mt-10 border-t border-[rgba(240,239,233,0.10)] pt-8">
               <p className="section-kicker text-center">Musical Sample</p>
-              <h3 className="t3 mt-3 text-center text-[#fff4d8]">뮤지컬 샘플영상 더 보기</h3>
+              <h3 className="t3 mt-3 text-center text-[#F0EFE9]">뮤지컬 샘플영상 더 보기</h3>
               <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-3 lg:grid-cols-4">
                 {sampleVideos.slice(0, 4).map((video) => (
-                  <article key={video.title} className="overflow-hidden rounded-[1.1rem] border border-[#d9b86c]/14 bg-[#120f0b] shadow-lg shadow-black/18 sm:rounded-[1.25rem]">
+                  <article key={video.title} className="overflow-hidden rounded-[1.1rem] border border-[rgba(240,239,233,0.10)] bg-[#120f0b]   sm:rounded-[1.25rem]">
                     <AspectRatio ratio={16 / 9}>
                       <NaverThumbnail src={video.src} title={video.title} />
                     </AspectRatio>
                     <div className="px-2.5 py-2.5">
-                      <h4 className="t7 truncate text-[#fff4d8]">{video.title}</h4>
+                      <h4 className="t7 truncate text-[#F0EFE9]">{video.title}</h4>
                     </div>
                   </article>
                 ))}
               </div>
               <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
                 {sampleVideos.slice(4).map((video) => (
-                  <a key={video.title} href={video.src} target="_blank" rel="noreferrer" className="t8 rounded-full border border-white/10 bg-white/[0.04] px-3 py-2 text-[#efe2c8]/86 transition hover:border-[#d9b86c]/45 hover:text-[#e8f5ef]">
+                  <a key={video.title} href={video.src} target="_blank" rel="noreferrer" className="t8 rounded-full border border-[rgba(240,239,233,0.10)] bg-white/[0.04] px-3 py-2 text-[#F0EFE9]/86 transition hover:border-[#5BBCB4]/45 hover:text-[#e8f5ef]">
                     {video.title}
                   </a>
                 ))}
@@ -699,10 +698,10 @@ export default function Home() {
               align="center"
               compact
             />
-            <div className="mx-auto mt-10 max-w-5xl overflow-hidden rounded-[1.4rem] border border-[#d9b86c]/18 bg-[#120f0b] p-2.5 shadow-2xl shadow-black/35 sm:rounded-[2.2rem] sm:p-4 md:p-6">
+            <div className="mx-auto mt-10 max-w-5xl overflow-hidden rounded-[1.4rem] border border-[rgba(240,239,233,0.10)] bg-[#120f0b] p-2.5   sm:rounded-[2.2rem] sm:p-4 md:p-6">
               <div className="review-slide-track">
                 {reviewImages.map((review) => (
-                  <figure key={review.alt} className="review-slide rounded-[1rem] border border-white/10 bg-white/[0.03] p-2 sm:rounded-[1.6rem] sm:p-3">
+                  <figure key={review.alt} className="review-slide rounded-[1rem] border border-[rgba(240,239,233,0.10)] bg-white/[0.03] p-2 sm:rounded-[1.6rem] sm:p-3">
                     <img src={review.src} alt={review.alt} className="h-full w-full rounded-[0.75rem] object-contain sm:rounded-[1.25rem]" />
                   </figure>
                 ))}
@@ -724,117 +723,117 @@ export default function Home() {
             />
 
             <div className="mt-10 grid gap-5 lg:grid-cols-[1.05fr_0.95fr]">
-              <div className="rounded-[2rem] border border-[#d9b86c]/16 bg-[#0d0a07] p-4 md:p-5">
-                <div className="flex items-end justify-between gap-4 border-b border-[#d9b86c]/12 pb-4">
+              <div className="rounded-[2rem] border border-[rgba(240,239,233,0.10)] bg-[#0d0a07] p-4 md:p-5">
+                <div className="flex items-end justify-between gap-4 border-b border-[rgba(240,239,233,0.10)] pb-4">
                   <div>
                     <p className="section-kicker">Wedding Flow</p>
-                    <h3 className="t3 mt-2 text-[#fff4d8]">예식 진행 9장면</h3>
+                    <h3 className="t3 mt-2 text-[#F0EFE9]">예식 진행 9장면</h3>
                   </div>
-                  <p className="t8 hidden text-right text-[#9ed4c0]/80 sm:block">01–09 SCENE</p>
+                  <p className="t8 hidden text-right text-[#5BBCB4]/80 sm:block">01–09 SCENE</p>
                 </div>
                 <div className="mt-4 grid gap-2 sm:grid-cols-3">
                   {processSteps.map((step) => (
-                    <article key={step.no} className="group rounded-[1.05rem] border border-white/10 bg-white/[0.035] px-3 py-3 transition duration-500 hover:border-[#d9b86c]/35 hover:bg-[#d9b86c]/[0.055]">
+                    <article key={step.no} className="group rounded-[1.05rem] border border-[rgba(240,239,233,0.10)] bg-white/[0.035] px-3 py-3 transition duration-500 hover:border-[#5BBCB4]/35 hover:bg-[#5BBCB4]/10">
                       <div className="flex items-center gap-2.5">
-                        <span className="t7 text-[#9ed4c0]">{step.no}</span>
-                        <h4 className="t3 en truncate text-[#fff4d8]">{step.title}</h4>
+                        <span className="t7 text-[#5BBCB4]">{step.no}</span>
+                        <h4 className="t3 en truncate text-[#F0EFE9]">{step.title}</h4>
                       </div>
-                      <p className="t7 mt-1.5 truncate text-[#d7ccb4]/68">{step.body}</p>
+                      <p className="t7 mt-1.5 truncate text-[rgba(240,239,233,0.70)]">{step.body}</p>
                     </article>
                   ))}
                 </div>
               </div>
 
-              <div className="rounded-[2rem] border border-[#d9b86c]/20 bg-[#130f0b] p-4 md:p-5">
-                <div className="flex flex-col gap-2 border-b border-[#d9b86c]/12 pb-4">
+              <div className="rounded-[2rem] border border-[rgba(240,239,233,0.10)] bg-[#130f0b] p-4 md:p-5">
+                <div className="flex flex-col gap-2 border-b border-[rgba(240,239,233,0.10)] pb-4">
                   <p className="section-kicker">Package Guide</p>
-                  <h3 className="t3 text-[#fff4d8]">상품 구성 한눈에 보기</h3>
+                  <h3 className="t3 text-[#F0EFE9]">상품 구성 한눈에 보기</h3>
                 </div>
                 <div className="mt-4 grid gap-2 sm:grid-cols-2">
                   {productTypes.map(({ title, subtitle, body, icon: Icon }) => (
-                    <article key={title} className="rounded-[1.1rem] border border-white/10 bg-black/20 p-3">
+                    <article key={title} className="rounded-[1.1rem] border border-[rgba(240,239,233,0.10)] bg-black/20 p-3">
                       <div className="flex items-center gap-3">
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#d9b86c]/25 bg-[#d9b86c]/10 text-[#9ed4c0]">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[rgba(240,239,233,0.10)] bg-[#5BBCB4]/10 text-[#5BBCB4]">
                           <Icon className="h-4 w-4" />
                         </span>
                         <div className="min-w-0">
-                          <h4 className="t3 en text-[#fff4d8]">{title}</h4>
-                          <p className="t8 text-[#9ed4c0]">{subtitle}</p>
+                          <h4 className="t3 en text-[#F0EFE9]">{title}</h4>
+                          <p className="t8 text-[#5BBCB4]">{subtitle}</p>
                         </div>
                       </div>
-                      <p className="t7 mt-2 text-[#d7ccb4]/72">{body}</p>
+                      <p className="t7 mt-2 text-[rgba(240,239,233,0.70)]">{body}</p>
                     </article>
                   ))}
                 </div>
               </div>
             </div>
 
-            <Accordion type="single" collapsible className="mt-5 rounded-[1.6rem] border border-[#d9b86c]/18 bg-[#130f0b] px-3">
+            <Accordion type="single" collapsible className="mt-5 rounded-[1.6rem] border border-[rgba(240,239,233,0.10)] bg-[#130f0b] px-3">
               <AccordionItem value="venue" className="border-b-0">
-                <AccordionTrigger className="t3 rounded-[1.25rem] px-3 py-4 text-left text-[#fff4d8] hover:no-underline">
+                <AccordionTrigger className="t3 rounded-[1.25rem] px-3 py-4 text-left text-[#F0EFE9] hover:no-underline">
                   구성 전 확인이 필요한 현장 조건
                 </AccordionTrigger>
                 <AccordionContent className="px-1 pb-4">
                   <div className="grid gap-2 md:grid-cols-2">
                     {["인원 수에 맞는 무선·유선 마이크 확인", "유선마이크 혼용 시 동선 제한 가능", "버진로드 폭이 좁으면 구성 축소 가능", "장비대여 필요 시 예식장과 사전 음향 조율"].map((item) => (
-                      <p key={item} className="t7 rounded-2xl border border-white/8 bg-white/[0.04] p-3 text-[#d7ccb4]/78">{item}</p>
+                      <p key={item} className="t7 rounded-2xl border border-[rgba(240,239,233,0.10)] bg-white/[0.04] p-3 text-[rgba(240,239,233,0.70)]">{item}</p>
                     ))}
                   </div>
                 </AccordionContent>
               </AccordionItem>
             </Accordion>
 
-            <Accordion type="single" collapsible className="mt-5 rounded-[2rem] border border-[#d9b86c]/16 bg-[#120f0b] p-3">
+            <Accordion type="single" collapsible className="mt-5 rounded-[2rem] border border-[rgba(240,239,233,0.10)] bg-[#120f0b] p-3">
               <AccordionItem value="songs" className="border-b-0">
-                <AccordionTrigger className="t3 rounded-[1.6rem] px-5 pb-2 pt-5 text-left text-[#fff4d8] hover:no-underline">
+                <AccordionTrigger className="t3 rounded-[1.6rem] px-5 pb-2 pt-5 text-left text-[#F0EFE9] hover:no-underline">
                   뮤지컬 대표 곡 리스트 보기
                 </AccordionTrigger>
-                <p className="t7 px-5 pb-5 text-[#9ed4c0]/85">예약 후 전체 곡 리스트를 메일로 보내 드립니다.</p>
+                <p className="t7 px-5 pb-5 text-[#5BBCB4]/85">예약 후 전체 곡 리스트를 메일로 보내 드립니다.</p>
                 <AccordionContent className="px-3 pb-4">
-                  <p className="px-2 pb-5 leading-8 text-[#d7ccb4]/76">곡 리스트는 상담 시 예식 순서와 홀 조건에 맞춰 최종 제안됩니다.</p>
+                  <p className="px-2 pb-5 leading-8 text-[rgba(240,239,233,0.70)]">곡 리스트는 상담 시 예식 순서와 홀 조건에 맞춰 최종 제안됩니다.</p>
                   <div className="grid gap-3 md:grid-cols-2">
                     {songGroups.map((group) => (
-                      <div key={group.title} className="rounded-[1.25rem] border border-[#d9b86c]/12 bg-black/25 p-4">
-                        <h4 className="t3 en text-[#d9b86c]">{group.title}</h4>
+                      <div key={group.title} className="rounded-[1.25rem] border border-[rgba(240,239,233,0.10)] bg-black/25 p-4">
+                        <h4 className="t3 en text-[#F0EFE9]">{group.title}</h4>
                         <div className="mt-3 flex flex-wrap gap-2">
                           {group.songs.map((song) => (
-                            <span key={`${group.title}-${song}`} className="t7 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[#efe2c8]/86">{song}</span>
+                            <span key={`${group.title}-${song}`} className="t7 rounded-full border border-[rgba(240,239,233,0.10)] bg-white/[0.04] px-3 py-1.5 text-[#F0EFE9]/86">{song}</span>
                           ))}
                         </div>
                       </div>
                     ))}
                   </div>
 
-                  <Accordion type="single" collapsible className="mt-5 rounded-[1.5rem] border border-[#d9b86c]/18 bg-[#0d0a07] p-2">
+                  <Accordion type="single" collapsible className="mt-5 rounded-[1.5rem] border border-[rgba(240,239,233,0.10)] bg-[#0d0a07] p-2">
                     <AccordionItem value="repertoire" className="border-b-0">
                       <AccordionTrigger className="rounded-[1.25rem] px-4 pb-2 pt-4 text-left hover:no-underline md:px-5">
                         <span className="flex min-w-0 flex-col gap-2">
-                          <span className="lbl uppercase text-[#9ed4c0]">More Repertoire</span>
-                          <span className="t3 break-keep text-[#fff4d8]">장면별 레퍼토리 더보기</span>
+                          <span className="lbl uppercase text-[#5BBCB4]">More Repertoire</span>
+                          <span className="t3 break-keep text-[#F0EFE9]">장면별 레퍼토리 더보기</span>
                         </span>
                       </AccordionTrigger>
-                      <p className="t6 px-4 pb-5 text-[#d7ccb4]/78 md:px-5">대표곡 외에도 예식 장면과 분위기에 맞춰 선택할 수 있는 다양한 곡들이 준비되어 있습니다.</p>
+                      <p className="t6 px-4 pb-5 text-[rgba(240,239,233,0.70)] md:px-5">대표곡 외에도 예식 장면과 분위기에 맞춰 선택할 수 있는 다양한 곡들이 준비되어 있습니다.</p>
                       <AccordionContent className="px-2 pb-4 md:px-3">
                         <div className="space-y-3">
                           {repertoireGroups.map((group, index) => (
-                            <div key={group.title} className="rounded-[1.35rem] border border-white/10 bg-black/20 p-4 md:p-5">
+                            <div key={group.title} className="rounded-[1.35rem] border border-[rgba(240,239,233,0.10)] bg-black/20 p-4 md:p-5">
                               <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                                 <div>
-                                  <p className="lbl uppercase text-[#9ed4c0]/80">Scene {String(index + 1).padStart(2, "0")}</p>
-                                  <h4 className="t3 en mt-1 break-keep text-[#d9b86c]">{group.title}</h4>
-                                  <p className="t7 mt-2 break-keep text-[#d7ccb4]/72">{group.caption}</p>
+                                  <p className="lbl uppercase text-[#5BBCB4]/80">Scene {String(index + 1).padStart(2, "0")}</p>
+                                  <h4 className="t3 en mt-1 break-keep text-[#F0EFE9]">{group.title}</h4>
+                                  <p className="t7 mt-2 break-keep text-[rgba(240,239,233,0.70)]">{group.caption}</p>
                                 </div>
-                                <span className="t8 w-fit rounded-full border border-[#d9b86c]/22 bg-[#d9b86c]/10 px-3 py-1 text-[#9ed4c0]">{group.songs.length}곡 예시</span>
+                                <span className="t8 w-fit rounded-full border border-[rgba(240,239,233,0.10)] bg-[#5BBCB4]/10 px-3 py-1 text-[#5BBCB4]">{group.songs.length}곡 예시</span>
                               </div>
                               <div className="mt-4 flex flex-wrap gap-2">
                                 {group.songs.map((song) => (
-                                  <span key={`${group.title}-${song}`} className="t7 break-keep rounded-full border border-[#d9b86c]/14 bg-white/[0.04] px-3 py-1.5 text-[#efe2c8]/88">{song}</span>
+                                  <span key={`${group.title}-${song}`} className="t7 break-keep rounded-full border border-[rgba(240,239,233,0.10)] bg-white/[0.04] px-3 py-1.5 text-[#F0EFE9]/88">{song}</span>
                                 ))}
                               </div>
                             </div>
                           ))}
                         </div>
-                        <p className="t6 mt-5 rounded-[1.25rem] border border-[#d9b86c]/16 bg-[#d9b86c]/8 px-4 py-4 text-[#d7ccb4]/82">
+                        <p className="t6 mt-5 rounded-[1.25rem] border border-[rgba(240,239,233,0.10)] bg-[#5BBCB4]/8 px-4 py-4 text-[rgba(240,239,233,0.70)]">
                           리스트 외 신청곡도 상담 가능합니다. 실제 진행곡은 예식장 음향 환경, 배우 구성, 동선, 두 분의 취향을 함께 확인한 뒤 가장 자연스러운 순서로 제안드립니다.
                         </p>
                       </AccordionContent>
@@ -856,28 +855,28 @@ export default function Home() {
             <div className="mt-10"><PriceNotice {...PU_MW} /></div>
             <div className="mt-12 grid gap-6 lg:grid-cols-3">
               {packages.map((pkg) => (
-                <article key={pkg.title} className="relative overflow-hidden rounded-[1.6rem] border border-[#d9b86c]/18 bg-[#120f0b] p-5 transition duration-500 hover:border-[#d9b86c]/35 hover:shadow-[0_0_30px_rgba(217,184,108,0.08)] sm:rounded-[2.2rem] sm:p-7">
+                <article key={pkg.title} className="relative overflow-hidden rounded-[1.6rem] border border-[rgba(240,239,233,0.10)] bg-[#120f0b] p-5 transition duration-500 hover:border-[#5BBCB4]/35  sm:rounded-[2.2rem] sm:p-7">
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <p className="t7 text-[#9ed4c0]">{pkg.people}</p>
-                      <h3 className="t3 en mt-3 text-[#fff4d8]">{pkg.title}</h3>
+                      <p className="t7 text-[#5BBCB4]">{pkg.people}</p>
+                      <h3 className="t3 en mt-3 text-[#F0EFE9]">{pkg.title}</h3>
                     </div>
-                    <span className="t7 shrink-0 whitespace-nowrap rounded-full border border-[#d9b86c]/25 bg-[#d9b86c]/10 px-3.5 py-2 text-[#d9b86c] sm:px-4">{pkg.accent}</span>
+                    <span className="t7 shrink-0 whitespace-nowrap rounded-full border border-[rgba(240,239,233,0.10)] bg-[#C9A96E]/10 px-3.5 py-2 text-[#C9A96E] sm:px-4">{pkg.accent}</span>
                   </div>
-                  <p className="mt-6 min-h-[4.5rem] leading-8 text-[#d7ccb4]/74">{pkg.description}</p>
+                  <p className="mt-6 min-h-[4.5rem] leading-8 text-[rgba(240,239,233,0.70)]">{pkg.description}</p>
                   <div className="mt-8 space-y-3">
                     {pkg.prices.map(([songs, price, grade]) => {
                       const nx = byKey(MUSICAL_UPDATE, `${parseInt(pkg.people)}-${parseInt(songs)}`)!;
                       return (
-                      <div key={`${pkg.title}-${songs}`} className="rounded-2xl border border-white/8 bg-white/[0.04] px-5 py-4">
+                      <div key={`${pkg.title}-${songs}`} className="rounded-2xl border border-[rgba(240,239,233,0.10)] bg-white/[0.04] px-5 py-4">
                         <div className="flex items-center justify-between">
                           <div>
-                            <p className="t3 en text-[#fff4d8]">{songs}</p>
-                            <p className="t8 text-[#d7ccb4]/55">{grade}</p>
+                            <p className="t3 en text-[#F0EFE9]">{songs}</p>
+                            <p className="t8 text-[rgba(240,239,233,0.70)]">{grade}</p>
                           </div>
-                          <p className="n2 text-[#d9b86c]">{price.replace(/원$/, "")}{price.endsWith("원") && <span className="won">원</span>}</p>
+                          <p className="n2 text-[#C9A96E]">{price.replace(/원$/, "")}{price.endsWith("원") && <span className="won">원</span>}</p>
                         </div>
-                        <PriceDelta {...PU_MW} variant="right" className="mt-3 border-t border-[#d9b86c]/15 pt-3" now={nx.now} next={nx.next} />
+                        <PriceDelta {...PU_MW} variant="right" className="mt-3 border-t border-[rgba(240,239,233,0.10)] pt-3" now={nx.now} next={nx.next} />
                       </div>
                       );
                     })}
@@ -885,9 +884,9 @@ export default function Home() {
                 </article>
               ))}
             </div>
-            <div className="mt-8 rounded-[1.8rem] border border-[#d9b86c]/20 bg-[#130f0b] p-6 text-center">
-              <p className="t3 text-[#fff4d8]">신랑·신부 참여형은 별도 상담형입니다.</p>
-              <p className="t6 mt-3 text-[#d7ccb4]/76">
+            <div className="mt-8 rounded-[1.8rem] border border-[rgba(240,239,233,0.10)] bg-[#130f0b] p-6 text-center">
+              <p className="t3 text-[#F0EFE9]">신랑·신부 참여형은 별도 상담형입니다.</p>
+              <p className="t6 mt-3 text-[rgba(240,239,233,0.70)]">
                 리스트 외 신청곡, 배우와 함께 부르는 <br className="sm:hidden" />
                 입장·축가, 특별 연출은 <br className="sm:hidden" />
                 곡과 동선에 따라 추가 비용이 <br className="sm:hidden" />
@@ -897,16 +896,16 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="package" className="scroll-mt-24 border-y border-[#d9b86c]/10 bg-[#0d0a07] py-20 md:py-28">
+        <section id="package" className="scroll-mt-24 border-y border-[rgba(240,239,233,0.10)] bg-[#0d0a07] py-20 md:py-28">
           <div className="container">
-            <div className="mx-auto max-w-3xl rounded-[1.9rem] border border-[#d9b86c]/30 bg-[#120f0b]/88 p-7 text-center md:p-10">
+            <div className="mx-auto max-w-3xl rounded-[1.9rem] border border-[rgba(240,239,233,0.10)] bg-[#120f0b]/88 p-7 text-center md:p-10">
               <p className="section-kicker">Complete Wedding Package</p>
-              <h3 className="t3 mt-3 text-[#fff4d8]">완성형 웨딩 패키지</h3>
-              <p className="t6 mt-5 text-[#efe2c8]/86">
+              <h3 className="t3 mt-3 text-[#F0EFE9]">완성형 웨딩 패키지</h3>
+              <p className="t6 mt-5 text-[#F0EFE9]/86">
                 <span className="block sm:inline">사회 · 축가 · 연주 ·</span>{" "}
                 <span className="block sm:inline">뮤지컬웨딩을</span>
                 <span className="block">한 팀이 함께 준비합니다.</span>
-                <span className="mt-1 block text-[#fff4d8]">각 식순이 자연스럽게 이어지도록</span>
+                <span className="mt-1 block text-[#F0EFE9]">각 식순이 자연스럽게 이어지도록</span>
                 <span className="block">예식 전체의 흐름을 세심하게 설계합니다.</span>
               </p>
               <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -917,7 +916,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="profiles" className="relative overflow-hidden border-y border-[#d9b86c]/10 bg-[#090806] py-20 md:py-28">
+        <section id="profiles" className="relative overflow-hidden border-y border-[rgba(240,239,233,0.10)] bg-[#090806] py-20 md:py-28">
           <div className="absolute inset-0 opacity-10" style={{ backgroundImage: `url(${patternImage})`, backgroundSize: "560px", backgroundPosition: "center" }} />
           <div className="container relative z-10">
             <SectionTitle
@@ -927,39 +926,39 @@ export default function Home() {
               compact
             />
             <div className="mt-12 grid gap-6 lg:grid-cols-[0.92fr_1.08fr]">
-              <article className="group relative overflow-hidden rounded-[1.5rem] border border-[#d9b86c]/24 bg-[#0d0a07] p-3 sm:rounded-[2.3rem] sm:p-4 md:p-6">
+              <article className="group relative overflow-hidden rounded-[1.5rem] border border-[rgba(240,239,233,0.10)] bg-[#0d0a07] p-3 sm:rounded-[2.3rem] sm:p-4 md:p-6">
                 <div className="grid gap-6 md:grid-cols-[0.88fr_1.12fr] md:items-stretch">
-                  <div className="relative min-h-[18rem] overflow-hidden rounded-[1.85rem] border border-[#d9b86c]/22 bg-black/35 sm:min-h-[22rem] md:min-h-full">
+                  <div className="relative min-h-[18rem] overflow-hidden rounded-[1.85rem] border border-[rgba(240,239,233,0.10)] bg-black/35 sm:min-h-[22rem] md:min-h-full">
                     <img src={managerProfile.image} alt={`${managerProfile.name} ${managerProfile.title} 프로필 사진`} className="h-full w-full object-cover object-[center_18%] transition duration-700 group-hover:scale-[1.035]" />
                     <div className="absolute inset-x-0 bottom-0 bg-[linear-gradient(180deg,transparent,rgba(9,8,6,0.88))] p-5">
-                      <p className="t8 text-[#9ed4c0]">TEAM LEAD</p>
-                      <p className="t3 en mt-2 text-[#fff4d8]">{managerProfile.name}</p>
+                      <p className="t8 text-[#5BBCB4]">TEAM LEAD</p>
+                      <p className="t3 en mt-2 text-[#F0EFE9]">{managerProfile.name}</p>
                     </div>
                   </div>
-                  <div className="flex flex-col justify-between rounded-[1.85rem] border border-white/10 bg-black/24 p-5 md:p-6">
+                  <div className="flex flex-col justify-between rounded-[1.85rem] border border-[rgba(240,239,233,0.10)] bg-black/24 p-5 md:p-6">
                     <div>
-                      <div className="t7 inline-flex items-center gap-2 rounded-full border border-[#d9b86c]/28 bg-[#d9b86c]/10 px-4 py-2 text-[#9ed4c0]">
+                      <div className="t7 inline-flex items-center gap-2 rounded-full border border-[rgba(240,239,233,0.10)] bg-[#5BBCB4]/10 px-4 py-2 text-[#5BBCB4]">
                         <Crown className="h-4 w-4" />
                         Musical Team Manager
                       </div>
-                      <h3 className="t3 en mt-5 text-[#fff4d8]">{managerProfile.name} {managerProfile.title}</h3>
-                      <p className="t6 mt-5 text-[#d7ccb4]/78">{managerProfile.summary}</p>
+                      <h3 className="t3 en mt-5 text-[#F0EFE9]">{managerProfile.name} {managerProfile.title}</h3>
+                      <p className="t6 mt-5 text-[rgba(240,239,233,0.70)]">{managerProfile.summary}</p>
                     </div>
                     <div className="mt-7 grid gap-3 sm:grid-cols-2">
                       {directorHighlights.map((item) => (
-                        <p key={item} className="t7 rounded-2xl border border-[#d9b86c]/14 bg-[#120f0b]/82 p-4 text-[#efe2c8]/86">{item}</p>
+                        <p key={item} className="t7 rounded-2xl border border-[rgba(240,239,233,0.10)] bg-[#120f0b]/82 p-4 text-[#F0EFE9]/86">{item}</p>
                       ))}
                     </div>
                   </div>
                 </div>
               </article>
-              <div className="rounded-[1.5rem] border border-[#d9b86c]/18 bg-[#0d0a07] p-3.5 sm:rounded-[2.3rem] sm:p-5 md:p-7">
+              <div className="rounded-[1.5rem] border border-[rgba(240,239,233,0.10)] bg-[#0d0a07] p-3.5 sm:rounded-[2.3rem] sm:p-5 md:p-7">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                   <div>
                     <p className="section-kicker">Musical Cast</p>
                     <div className="mt-3 flex flex-wrap items-center gap-2.5">
-                      <h3 className="t3 text-[#fff4d8]">배우 프로필 목록</h3>
-                      <span className="t8 inline-flex items-center gap-1.5 rounded-full border border-[#d9b86c]/32 bg-[#d9b86c]/10 px-3 py-1 text-[#d9b86c]">
+                      <h3 className="t3 text-[#F0EFE9]">배우 프로필 목록</h3>
+                      <span className="t8 inline-flex items-center gap-1.5 rounded-full border border-[rgba(240,239,233,0.10)] bg-[#5BBCB4]/10 px-3 py-1 text-[#5BBCB4]">
                         <Users className="h-3.5 w-3.5" />
                         뮤지컬 배우 27인
                       </span>
@@ -969,18 +968,18 @@ export default function Home() {
                     type="button"
                     onClick={() => setCastProfilesOpen((open) => !open)}
                     aria-expanded={castProfilesOpen}
-                    className="b1 inline-flex items-center justify-center gap-2 rounded-full border border-[#d9b86c]/38 bg-[#d9b86c]/10 px-5 py-3 text-[#e8f5ef] shadow-[0_14px_34px_rgba(0,0,0,0.24)] transition hover:border-[#e8f5ef]/70 hover:bg-[#d9b86c]/16"
+                    className="b1 inline-flex items-center justify-center gap-2 rounded-full border border-[rgba(240,239,233,0.10)] bg-[#5BBCB4]/10 px-5 py-3 text-[#e8f5ef]  transition hover:border-[#e8f5ef]/70 hover:bg-[#5BBCB4]/15"
                   >
                     {castProfilesOpen ? "배우 프로필 접기" : "배우 프로필 보기"}
-                    <ChevronRight className={`h-4 w-4 transition ${castProfilesOpen ? "rotate-90 text-[#9ed4c0]" : ""}`} />
+                    <ChevronRight className={`h-4 w-4 transition ${castProfilesOpen ? "rotate-90 text-[#5BBCB4]" : ""}`} />
                   </button>
                 </div>
                 {castProfilesOpen ? (
                   <>
                     <div className="mt-7 grid grid-cols-2 items-stretch gap-3 sm:gap-4 md:grid-cols-3">
                       {actorCastProfiles.map((actor) => (
-                        <article key={actor.name} className="group flex h-full flex-col rounded-[1.65rem] border border-[#d9b86c]/14 bg-[#0d0a07] p-2.5 text-center shadow-[0_18px_46px_rgba(0,0,0,0.22)] transition duration-500 hover:-translate-y-1 hover:border-[#d9b86c]/42 hover:bg-[#130f0b] sm:p-3">
-                          <div className="relative aspect-[4/5] overflow-hidden rounded-[1.32rem] border border-[#d9b86c]/30 bg-[#050705] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.05),0_20px_34px_rgba(0,0,0,0.28)]">
+                        <article key={actor.name} className="group flex h-full flex-col rounded-[1.65rem] border border-[rgba(240,239,233,0.10)] bg-[#0d0a07] p-2.5 text-center  transition duration-500 hover:-translate-y-1 hover:border-[#5BBCB4]/42 hover:bg-[#130f0b] sm:p-3">
+                          <div className="relative aspect-[4/5] overflow-hidden rounded-[1.32rem] border border-[rgba(240,239,233,0.10)] bg-[#050705] ">
                             <img
                               src={actor.image}
                               alt={`${actor.name} ${actor.role} 프로필 사진`}
@@ -989,17 +988,17 @@ export default function Home() {
                           </div>
                           <div className="flex flex-1 flex-col justify-between pt-4">
                             <div>
-                              <h4 className="t3 en text-[#fff4d8]">{actor.name}</h4>
-                              <p className="t7 mt-1 text-[#9ed4c0]">{actor.role}</p>
+                              <h4 className="t3 en text-[#F0EFE9]">{actor.name}</h4>
+                              <p className="t7 mt-1 text-[#5BBCB4]">{actor.role}</p>
                             </div>
-                            <div className="mt-4 h-px w-full bg-[linear-gradient(90deg,transparent,rgba(217,184,108,0.22),transparent)]" />
+                            <div className="mt-4 h-px w-full bg-[rgba(240,239,233,0.10)]" />
                           </div>
                         </article>
                       ))}
                     </div>
-                    <div className="mt-6 rounded-[1.4rem] border border-[#d9b86c]/16 bg-[#120f0b]/70 p-5 text-center sm:p-6">
-                      <p className="t6 text-[#d7ccb4]/82">
-                        공개된 프로필 외에도 검증된 배우 <span className="font-semibold text-[#9ed4c0]">20인</span>이 더 있습니다.<br className="hidden sm:block" />
+                    <div className="mt-6 rounded-[1.4rem] border border-[rgba(240,239,233,0.10)] bg-[#120f0b]/70 p-5 text-center sm:p-6">
+                      <p className="t6 text-[rgba(240,239,233,0.70)]">
+                        공개된 프로필 외에도 검증된 배우 <span className="font-semibold text-[#5BBCB4]">20인</span>이 더 있습니다.<br className="hidden sm:block" />
                         예식 분위기와 일정에 맞춰 가장 어울리는 배우를 이너스뮤직이 직접 큐레이션해 배정합니다.
                       </p>
                     </div>
@@ -1014,26 +1013,26 @@ export default function Home() {
           <div className="container">
             <div className="mx-auto max-w-4xl text-center">
               <p className="section-kicker">Wedding-Day Assurance</p>
-              <h2 className="t2 mt-4 whitespace-nowrap text-[#fff4d8]">
+              <h2 className="t2 mt-4 whitespace-nowrap text-[#F0EFE9]">
                 이너스뮤직은 시스템으로 대비합니다.
               </h2>
             </div>
             <div className="mt-12 grid gap-5 md:grid-cols-3">
               {assuranceItems.map(({ title, body, icon: Icon }) => (
-                <article key={title} className="rounded-[1.4rem] border border-[#d9b86c]/16 bg-[#14100b] p-4 text-center transition duration-500 hover:border-[#d9b86c]/30 sm:rounded-[2rem] sm:p-5 md:p-8">
-                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-[#d9b86c]/28 bg-[#d9b86c]/8 text-[#9ed4c0] md:h-16 md:w-16">
+                <article key={title} className="rounded-[1.4rem] border border-[rgba(240,239,233,0.10)] bg-[#14100b] p-4 text-center transition duration-500 hover:border-[#5BBCB4]/30 sm:rounded-[2rem] sm:p-5 md:p-8">
+                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-[rgba(240,239,233,0.10)] bg-[#5BBCB4]/8 text-[#5BBCB4] md:h-16 md:w-16">
                     <Icon className="h-6 w-6 md:h-7 md:w-7" />
                   </div>
-                  <h3 className="t3 en mt-5 whitespace-nowrap text-[#fff4d8]">{title}</h3>
-                  <p className="t6 mx-auto mt-3 max-w-[16rem] text-[#d7ccb4]/76">{body}</p>
+                  <h3 className="t3 en mt-5 whitespace-nowrap text-[#F0EFE9]">{title}</h3>
+                  <p className="t6 mx-auto mt-3 max-w-[16rem] text-[rgba(240,239,233,0.70)]">{body}</p>
                 </article>
               ))}
             </div>
-            <div className="mt-10 rounded-[1.4rem] border border-[#d9b86c]/20 bg-[#0d0a07] p-4 sm:rounded-[2.2rem] sm:p-5 md:p-7">
+            <div className="mt-10 rounded-[1.4rem] border border-[rgba(240,239,233,0.10)] bg-[#0d0a07] p-4 sm:rounded-[2.2rem] sm:p-5 md:p-7">
               <p className="section-kicker text-center">Inus Quick Links</p>
               <div className="mx-auto mt-6 grid max-w-3xl gap-3 sm:grid-cols-3 sm:gap-4">
                 {quickLinks.map(([label, href]) => (
-                  <a key={label} href={href} target="_blank" rel="noreferrer" className="b1 group flex min-h-[4.5rem] items-center justify-center rounded-[1.35rem] border border-[#d9b86c]/30 bg-transparent px-5 py-5 text-center text-white transition hover:-translate-y-0.5 hover:border-[#d9b86c]/60 hover:bg-[#d9b86c]/8 sm:min-h-[5.5rem]">
+                  <a key={label} href={href} target="_blank" rel="noreferrer" className="b1 group flex min-h-[4.5rem] items-center justify-center rounded-[1.35rem] border border-[rgba(240,239,233,0.10)] bg-transparent px-5 py-5 text-center text-[#F0EFE9] transition hover:-translate-y-0.5 hover:border-[#5BBCB4]/60 hover:bg-[#5BBCB4]/10 sm:min-h-[5.5rem]">
                     <span>{label}</span>
                   </a>
                 ))}
@@ -1044,37 +1043,37 @@ export default function Home() {
 
         <section className="relative overflow-hidden py-20 md:py-28">
           <div className="container grid gap-6 lg:grid-cols-2">
-            <article className="rounded-[1.4rem] border border-[#d9b86c]/24 bg-[#0d0a07] p-5 sm:rounded-[2.2rem] sm:p-8">
-              <Mic2 className="h-8 w-8 text-[#9ed4c0]" />
+            <article className="rounded-[1.4rem] border border-[rgba(240,239,233,0.10)] bg-[#0d0a07] p-5 sm:rounded-[2.2rem] sm:p-8">
+              <Mic2 className="h-8 w-8 text-[#5BBCB4]" />
               <p className="section-kicker mt-6">Musical Song Only</p>
-              <h2 className="t2 mt-4 text-[#fff4d8]">
+              <h2 className="t2 mt-4 text-[#F0EFE9]">
                 <span className="block sm:inline">뮤지컬 축가만</span>
                 <span className="block sm:inline"> 원하시는 경우</span>
               </h2>
-              <p className="mt-5 leading-8 text-[#d7ccb4]/76">뮤지컬 배우가 예식 분위기에 맞는 축가 한 곡을 제안합니다.</p>
+              <p className="mt-5 leading-8 text-[rgba(240,239,233,0.70)]">뮤지컬 배우가 예식 분위기에 맞는 축가 한 곡을 제안합니다.</p>
               <div className="mt-7">
                 <ExternalButton href={musicalSongUrl} variant="mint">뮤지컬축가 안내 보기</ExternalButton>
               </div>
             </article>
-            <article className="rounded-[1.4rem] border border-[#d9b86c]/22 bg-[#0d0a07] p-5 sm:rounded-[2.2rem] sm:p-8">
-              <Gift className="h-8 w-8 text-[#d9b86c]" />
+            <article className="rounded-[1.4rem] border border-[rgba(240,239,233,0.10)] bg-[#0d0a07] p-5 sm:rounded-[2.2rem] sm:p-8">
+              <Gift className="h-8 w-8 text-[#5BBCB4]" />
               <p className="section-kicker mt-6">Special Event</p>
-              <h2 className="t2 mt-4 text-[#fff4d8]">
+              <h2 className="t2 mt-4 text-[#F0EFE9]">
                 <span className="block">후기 참여 혜택</span>
               </h2>
-              <Accordion type="single" collapsible className="mt-6 rounded-[1.65rem] border border-[#d9b86c]/18 bg-black/20 p-2">
+              <Accordion type="single" collapsible className="mt-6 rounded-[1.65rem] border border-[rgba(240,239,233,0.10)] bg-black/20 p-2">
                 <AccordionItem value="benefits" className="border-b-0">
-                  <AccordionTrigger className="t3 rounded-[1.35rem] px-4 py-4 text-left text-[#fff4d8] hover:no-underline">
+                  <AccordionTrigger className="t3 rounded-[1.35rem] px-4 py-4 text-left text-[#F0EFE9] hover:no-underline">
                     후기 혜택 이벤트 보기
                   </AccordionTrigger>
                   <AccordionContent className="px-2 pb-3">
                     <div className="grid gap-3">
                       {benefitCards.map((benefit) => (
-                        <div key={benefit.title} className="rounded-[1.35rem] border border-[#d9b86c]/16 bg-black/24 p-4">
-                          <h3 className="t3 en text-[#fff4d8]">{benefit.title}</h3>
-                          <p className="t7 mt-2 text-[#d7ccb4]/76">{benefit.body}</p>
+                        <div key={benefit.title} className="rounded-[1.35rem] border border-[rgba(240,239,233,0.10)] bg-black/24 p-4">
+                          <h3 className="t3 en text-[#F0EFE9]">{benefit.title}</h3>
+                          <p className="t7 mt-2 text-[rgba(240,239,233,0.70)]">{benefit.body}</p>
                           {benefit.actionUrl ? (
-                            <a href={benefit.actionUrl} target="_blank" rel="noreferrer" className="b2 mt-4 inline-flex rounded-full border border-[#d9b86c]/42 bg-[#d9b86c]/10 px-4 py-2 text-[#f8edd4] transition hover:border-[#d9b86c]/45 hover:text-white">
+                            <a href={benefit.actionUrl} target="_blank" rel="noreferrer" className="b2 mt-4 inline-flex rounded-full border border-[rgba(240,239,233,0.10)] bg-[#5BBCB4]/10 px-4 py-2 text-[#F0EFE9] transition hover:border-[#5BBCB4]/45 hover:text-[#F0EFE9]">
                               {benefit.actionLabel}
                             </a>
                           ) : null}
@@ -1097,15 +1096,15 @@ export default function Home() {
             />
             <Accordion type="single" collapsible className="space-y-4">
               {qna.map((item, index) => (
-                <AccordionItem key={item.q} value={`qna-${index}`} className="rounded-[1.2rem] border border-[#d9b86c]/15 bg-[#120f0b] px-4 sm:rounded-[1.7rem] sm:px-5">
+                <AccordionItem key={item.q} value={`qna-${index}`} className="rounded-[1.2rem] border border-[rgba(240,239,233,0.10)] bg-[#120f0b] px-4 sm:rounded-[1.7rem] sm:px-5">
                   <AccordionTrigger className="py-5 text-left hover:no-underline">
                     <span className="flex min-w-0 items-start gap-4">
-                      <span className="t3 en shrink-0 text-[#d9b86c]">Q{index + 1}</span>
-                      <span className="t3 en min-w-0 whitespace-normal break-keep text-[#fff4d8]">{item.q}</span>
+                      <span className="t3 en shrink-0 text-[#C9A96E]">Q{index + 1}</span>
+                      <span className="t3 en min-w-0 whitespace-normal break-keep text-[#F0EFE9]">{item.q}</span>
                     </span>
                   </AccordionTrigger>
                   <AccordionContent>
-                    <p className="t6 pb-5 pl-11 text-[#d7ccb4]/75">{item.a}</p>
+                    <p className="t6 pb-5 pl-11 text-[rgba(240,239,233,0.70)]">{item.a}</p>
                   </AccordionContent>
                 </AccordionItem>
               ))}
@@ -1113,28 +1112,28 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="consult" className="relative overflow-hidden border-t border-[#d9b86c]/12 bg-[#090806] py-20 md:py-28">
+        <section id="consult" className="relative overflow-hidden border-t border-[rgba(240,239,233,0.10)] bg-[#090806] py-20 md:py-28">
           <div className="absolute inset-0 opacity-18" style={{ backgroundImage: `url(${patternImage})`, backgroundSize: "620px", backgroundPosition: "center" }} />
           <div className="container relative z-10">
-            <div className="mx-auto max-w-5xl rounded-[1.6rem] border border-[#d9b86c]/20 bg-[#0d0a07] p-6 text-center sm:rounded-[2.6rem] sm:p-8 md:p-14">
-              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-[#d9b86c]/35 bg-[#d9b86c]/10 text-[#9ed4c0]">
+            <div className="mx-auto max-w-5xl rounded-[1.6rem] border border-[rgba(240,239,233,0.10)] bg-[#0d0a07] p-6 text-center sm:rounded-[2.6rem] sm:p-8 md:p-14">
+              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-[rgba(240,239,233,0.10)] bg-[#5BBCB4]/10 text-[#5BBCB4]">
                 <MessageCircle className="h-7 w-7" />
               </div>
               <p className="section-kicker mt-8">Final Curtain</p>
-              <h2 className="t2 mt-4 text-[#fff4d8] min-[360px]:text-[1.7rem]">
+              <h2 className="t2 mt-4 text-[#F0EFE9] min-[360px]:text-[1.7rem]">
                 <span className="block">예식 날짜와 웨딩홀만</span>
                 <span className="block">알려주세요.</span>
                 <span className="mt-2 block gold-text">어울리는 곡과 구성을</span>
                 <span className="block gold-text">안내드립니다.</span>
               </h2>
-              <p className="t5 mx-auto mt-6 max-w-[38rem] text-[#d7ccb4]/78 min-[360px]:text-[0.88rem]">
+              <p className="t5 mx-auto mt-6 max-w-[38rem] text-[rgba(240,239,233,0.70)] min-[360px]:text-[0.88rem]">
                 원하시는 분위기를 말씀해 주시면 <br className="sm:hidden" />
                 인원, 곡, 장면 구성을 쉽게 정리해 <br className="sm:hidden" />
                 상담에서 안내해 드립니다.
               </p>
               <div className="mt-10 flex w-full max-w-md flex-col items-center justify-center gap-3 sm:max-w-none sm:flex-row sm:gap-4">
                 <ConsultationButton>카카오톡 상담</ConsultationButton>
-                <Button asChild size="lg" variant="outline" className="b1 w-full rounded-full border-[#d9b86c]/45 bg-black/20 px-5 py-4 text-[#f8edd4] hover:bg-[#d9b86c]/10 hover:text-white sm:w-auto sm:px-7 sm:py-6">
+                <Button asChild size="lg" variant="outline" className="b1 w-full rounded-full border-[rgba(240,239,233,0.10)] bg-black/20 px-5 py-4 text-[#F0EFE9] hover:bg-[#5BBCB4]/10 hover:text-[#F0EFE9] sm:w-auto sm:px-7 sm:py-6">
                   <a href="#pricing">가격 구성 다시 보기 <ChevronRight className="ml-1 h-4 w-4" /></a>
                 </Button>
               </div>
@@ -1148,15 +1147,15 @@ export default function Home() {
         <QuickNav />
       </main>
 
-      <footer className="border-t border-[#d9b86c]/10 bg-[#070604] py-12">
-        <div className="t7 container flex flex-col items-center gap-3 text-center text-[#d7ccb4]/70">
-          <p className="font-display text-sm tracking-[0.28em] text-[#fff4d8]">INUS MUSIC</p>
-          <p className="lbl uppercase text-[#d9b86c]/70">Premium Musical Wedding</p>
+      <footer className="border-t border-[rgba(240,239,233,0.10)] bg-[#070604] py-12">
+        <div className="t7 container flex flex-col items-center gap-3 text-center text-[rgba(240,239,233,0.70)]">
+          <p className="font-display text-sm tracking-[0.28em] text-[#F0EFE9]">INUS MUSIC</p>
+          <p className="lbl uppercase text-[#C9A96E]/70">Premium Musical Wedding</p>
           <div className="mt-3">
             <p>대표자: 신유진 | 사업자번호: 299-90-00178</p>
             <p>사무실 주소: 서울 광진구 자양로 165 4층 | TEL: 02-423-2772</p>
           </div>
-          <p className="mt-2 text-[#d7ccb4]/65">&copy; 2015-2026 INUS MUSIC. All rights reserved.</p>
+          <p className="mt-2 text-[rgba(240,239,233,0.70)]">&copy; 2015-2026 INUS MUSIC. All rights reserved.</p>
         </div>
       </footer>
     </div>

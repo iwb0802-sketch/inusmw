@@ -135,8 +135,8 @@
   }
 
   ::selection {
-    background: rgba(217, 184, 108, 0.28);
-    color: #fff8df;
+    background: rgba(91, 188, 180, 0.28);
+    color: #F0EFE9;
   }
 
   button:not(:disabled),
@@ -175,18 +175,16 @@
   }
 
   .gold-text {
-    color: #d9b86c;
+    color: #5BBCB4;
   }
 
   .mint-text {
-    color: #9ed4c0;
+    color: #5BBCB4;
   }
 
   .glass-panel {
-    background: linear-gradient(135deg, rgba(255, 248, 224, 0.09), rgba(255, 255, 255, 0.025));
-    border: 1px solid rgba(217, 184, 108, 0.18);
-    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(18px);
+    background: #16171C;
+    border: 1px solid rgba(240, 239, 233, 0.10);
   }
 
   .deco-frame {
@@ -199,7 +197,7 @@
     position: absolute;
     width: 38px;
     height: 38px;
-    border-color: rgba(217, 184, 108, 0.58);
+    border-color: rgba(240, 239, 233, 0.10);
     pointer-events: none;
   }
 
@@ -236,7 +234,7 @@
   .section-kicker {
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: #9ed4c0;
+    color: #5BBCB4;
     font-size: 12px;
     line-height: 1.4;
     font-weight: 500;
@@ -244,7 +242,7 @@
 
   .luxury-divider {
     height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(217, 184, 108, 0.42), rgba(217, 184, 108, 0.22), rgba(217, 184, 108, 0.42), transparent);
+    background: rgba(240, 239, 233, 0.10);
   }
 
   @media (min-width: 640px) {
@@ -276,10 +274,10 @@
 
 @keyframes glowPulse {
   0%, 100% {
-    box-shadow: 0 0 0 rgba(217, 184, 108, 0);
+    box-shadow: none;
   }
   50% {
-    box-shadow: 0 0 34px rgba(217, 184, 108, 0.18);
+    box-shadow: none;
   }
 }
 
@@ -363,11 +361,11 @@
 @keyframes menuPulse {
   0%, 100% {
     transform: translateY(-50%) scale(1);
-    box-shadow: 0 12px 30px rgba(0,0,0,0.3), 0 0 24px rgba(217,184,108,0.22);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
   }
   50% {
     transform: translateY(-50%) scale(1.08);
-    box-shadow: 0 12px 30px rgba(0,0,0,0.3), 0 0 36px rgba(217,184,108,0.40);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
   }
 }
 
@@ -377,4 +375,5 @@
 .svc-page h1, .svc-page h2, .svc-page h3, .svc-page h4 { text-wrap: balance; }
 
 /* 타이포그래피 통일 — 반드시 맨 끝 */
+@import "./brand-tokens.css";
 @import "./typography.css";

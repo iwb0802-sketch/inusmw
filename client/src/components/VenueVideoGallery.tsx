@@ -94,7 +94,7 @@ export default function VenueVideoGallery({
                       : "w-[calc(100%-28px)] md:w-[calc(100%-56px)] aspect-video"
                   }`}
                   style={{
-                    boxShadow: `0 0 0 1px ${theme.accent}55, 0 22px 50px -12px rgba(0,0,0,0.7)`,
+                    boxShadow: "0 0 0 1px rgba(240,239,233,0.10)",
                     borderRadius: "2px",
                   }}
                 >
@@ -112,7 +112,7 @@ export default function VenueVideoGallery({
                         type="button"
                         onClick={() => setActive(null)}
                         aria-label="영상 닫기"
-                        className="absolute right-2 top-2 z-10 flex h-8 w-8 items-center justify-center bg-black/65 text-white transition-colors hover:bg-black/85"
+                        className="absolute right-2 top-2 z-10 flex h-8 w-8 items-center justify-center bg-black/65 text-[#F0EFE9] transition-colors hover:bg-black/85"
                       >
                         <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                           <path d="M6 6l12 12M18 6L6 18" />
@@ -142,7 +142,7 @@ export default function VenueVideoGallery({
                       />
                       <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
                         <span
-                          className="flex h-14 w-14 items-center justify-center rounded-full backdrop-blur-sm transition-all duration-300 group-hover:scale-110 md:h-16 md:w-16"
+                          className="flex h-14 w-14 items-center justify-center rounded-full  transition-all duration-300 group-hover:scale-110 md:h-16 md:w-16"
                           style={{ border: `1.5px solid ${theme.accent}`, background: "rgba(0,0,0,0.38)" }}
                         >
                           <svg
