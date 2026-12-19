@@ -36,6 +36,7 @@ import {
   Users,
   X,
 } from "lucide-react";
+import BrandLogo from "@/components/brand/BrandLogo";
 
 const heroImage =
   "/images/hero_candidate_A.webp";
@@ -448,10 +449,7 @@ export default function Home() {
       <header className="fixed inset-x-0 top-0 z-50 border-b border-[rgba(240,239,233,0.10)] bg-[#090806]/80 backdrop-blur-xl">
         <div className="container relative flex h-[4.75rem] items-center justify-between py-4 pr-24 lg:pr-0">
           <a href="#top" className="flex min-w-0 items-center gap-2.5 sm:gap-3" aria-label="이너스뮤직 뮤지컬웨딩 홈으로 이동">
-            <span className="min-w-0">
-              <span className="block truncate font-display text-base font-semibold tracking-[0.18em] text-[#F0EFE9] sm:text-lg sm:tracking-[0.24em] md:text-xl">INUS MUSIC</span>
-              <span className="block truncate text-xs font-semibold tracking-[0.2em] text-[#5BBCB4] sm:tracking-[0.28em]">MUSICAL WEDDING</span>
-            </span>
+            <BrandLogo service="Musical Wedding" stacked />
           </a>
           <nav className="b3 hidden items-center gap-7 text-[rgba(240,239,233,0.70)] lg:flex">
             {navItems.map(([label, href]) => (
