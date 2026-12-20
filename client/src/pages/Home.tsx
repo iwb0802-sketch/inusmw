@@ -21,6 +21,7 @@ const PU_MW = { accent: "#C9A96E", text: "#F0EFE9", sub: "rgba(215,204,180,0.62)
 import {
   Award,
   CheckCircle2,
+  ChevronDown,
   ChevronRight,
   Crown,
   FileCheck2,
@@ -30,6 +31,7 @@ import {
   Menu,
   MessageCircle,
   Mic2,
+  Music,
   Music2,
   ShieldCheck,
   Sparkles,
@@ -334,6 +336,82 @@ function NaverThumbnail({ src, title }: { src: string; title: string }) {
         <svg className="h-6 w-6 translate-x-0.5 text-[#F0EFE9] sm:h-5 sm:w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
       </span>
     </button>
+  );
+}
+
+function SampleVideoAccordion() {
+  const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const [shown, setShown] = useState(false);
+
+  useEffect(() => {
+    if (open) {
+      setMounted(true);
+      let r2 = 0;
+      const r1 = requestAnimationFrame(() => {
+        r2 = requestAnimationFrame(() => setShown(true));
+      });
+      return () => {
+        cancelAnimationFrame(r1);
+        cancelAnimationFrame(r2);
+      };
+    }
+    setShown(false);
+    const t = window.setTimeout(() => setMounted(false), 520);
+    return () => window.clearTimeout(t);
+  }, [open]);
+
+  return (
+    <div className="mt-10 border-t border-[rgba(240,239,233,0.10)] pt-8">
+      <div className="max-w-4xl mx-auto">
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-controls="musical-sample-panel"
+          className="w-full flex items-center justify-center gap-3 py-4 border border-[rgba(240,239,233,0.16)] hover:border-[#5BBCB4]/60 transition-all duration-300 bg-white/[0.04]"
+        >
+          <Music className="w-4 h-4 text-[#C9A96E]" strokeWidth={1.5} />
+          <span className="t7 text-[#F0EFE9]">곡별 샘플 영상 듣기</span>
+          <ChevronDown
+            className={`w-4 h-4 text-[#C9A96E] transition-transform duration-300 ${open ? "rotate-180" : ""}`}
+          />
+        </button>
+      </div>
+
+      <div
+        id="musical-sample-panel"
+        role="region"
+        aria-hidden={!open}
+        className={`overflow-hidden transition-all duration-500 ease-out ${
+          shown ? "max-h-[2000px] opacity-100" : "max-h-0 opacity-0"
+        }`}
+      >
+        {mounted && (
+          <div className="pt-6">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-3 lg:grid-cols-4">
+              {sampleVideos.slice(0, 4).map((video) => (
+                <article key={video.title} className="overflow-hidden rounded-[1.1rem] border border-[rgba(240,239,233,0.10)] bg-[#120f0b]   sm:rounded-[1.25rem]">
+                  <AspectRatio ratio={16 / 9}>
+                    <NaverThumbnail src={video.src} title={video.title} />
+                  </AspectRatio>
+                  <div className="px-2.5 py-2.5">
+                    <h4 className="t7 truncate text-[#F0EFE9]">{video.title}</h4>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+              {sampleVideos.slice(4).map((video) => (
+                <a key={video.title} href={video.src} target="_blank" rel="noreferrer" className="t8 rounded-full border border-[rgba(240,239,233,0.10)] bg-white/[0.04] px-3 py-2 text-[#F0EFE9]/86 transition hover:border-[#5BBCB4]/45 hover:text-[#e8f5ef]">
+                  {video.title}
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
   );
 }
 
@@ -661,29 +739,7 @@ export default function Home() {
               <VenueVideoGallery videos={venueVideos} theme={venueTheme} />
             </div>
 
-            <div className="mt-10 border-t border-[rgba(240,239,233,0.10)] pt-8">
-              <p className="section-kicker text-center">Musical Sample</p>
-              <h3 className="t3 mt-3 text-center text-[#F0EFE9]">뮤지컬 샘플영상 더 보기</h3>
-              <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-3 lg:grid-cols-4">
-                {sampleVideos.slice(0, 4).map((video) => (
-                  <article key={video.title} className="overflow-hidden rounded-[1.1rem] border border-[rgba(240,239,233,0.10)] bg-[#120f0b]   sm:rounded-[1.25rem]">
-                    <AspectRatio ratio={16 / 9}>
-                      <NaverThumbnail src={video.src} title={video.title} />
-                    </AspectRatio>
-                    <div className="px-2.5 py-2.5">
-                      <h4 className="t7 truncate text-[#F0EFE9]">{video.title}</h4>
-                    </div>
-                  </article>
-                ))}
-              </div>
-              <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-                {sampleVideos.slice(4).map((video) => (
-                  <a key={video.title} href={video.src} target="_blank" rel="noreferrer" className="t8 rounded-full border border-[rgba(240,239,233,0.10)] bg-white/[0.04] px-3 py-2 text-[#F0EFE9]/86 transition hover:border-[#5BBCB4]/45 hover:text-[#e8f5ef]">
-                    {video.title}
-                  </a>
-                ))}
-              </div>
-            </div>
+            <SampleVideoAccordion />
           </div>
         </section>
 
