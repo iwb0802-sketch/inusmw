@@ -69,3 +69,5 @@ profile_crop_candidates/
 mobile-verify-*/
 mobile-verify-12th-cdp/
 source_assets/
+.prerender-ssr/
+dist-dev/

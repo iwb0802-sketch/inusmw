@@ -341,7 +341,9 @@ function NaverThumbnail({ src, title }: { src: string; title: string }) {
 
 function SampleVideoAccordion() {
   const [open, setOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  // 프리렌더 HTML 에 샘플 영상 제목이 담기도록 처음엔 마운트 상태로 두고(화면에는 접혀 보이지 않음),
+  // 아래 effect 가 곧바로 접힘 상태 정리(520ms 뒤 언마운트)를 한다 — 기존 닫기 동작과 동일.
+  const [mounted, setMounted] = useState(true);
   const [shown, setShown] = useState(false);
 
   useEffect(() => {
