@@ -27,6 +27,11 @@ async function main() {
   const shell = fs.readFileSync(indexPath, "utf-8");
   fs.writeFileSync(path.join(OUT, "_seo", "shell.html"), shell, "utf-8");
 
+  // 가격 phase: 빌드된 index.html 의 data-price-phase 와 같은 값으로 본문을 렌더한다(전환 후 재빌드 시 2027가가 초기 HTML에 들어감).
+  const phaseAttr = (fs.readFileSync(indexPath, "utf-8").match(/<html[^>]*\sdata-price-phase="(pre|post)"/i) || [])[1];
+  globalThis.__PRICE_PHASE__ = phaseAttr === "post" ? "post" : "pre";
+  console.log(`[prerender] price phase = ${globalThis.__PRICE_PHASE__}`);
+
   // 2) SSR 번들
   const { build } = await import("vite");
   const log = console.log;

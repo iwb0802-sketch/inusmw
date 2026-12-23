@@ -16,6 +16,8 @@ import ServiceCrossNav from "@/components/brand/ServiceCrossNav";
 import { useEffect, useRef, useState } from "react";
 import { PriceNotice, PriceDelta } from "@/components/brand/PriceUpdate";
 import { MUSICAL_UPDATE, byKey } from "@/data/priceUpdate";
+import { MUSICAL, won } from "@/data/priceTable";
+import { usePhase, pick } from "@/lib/pricePhase";
 const PU_MW = { accent: "#C9A96E", text: "#F0EFE9", sub: "rgba(215,204,180,0.62)", serif: "var(--font-serif-kr)", display: "var(--font-display-en)" };
 
 import {
@@ -221,8 +223,8 @@ const packages = [
     accent: "실속",
     description: "가장 필요한 장면에 집중해 부담 없이 뮤지컬웨딩의 분위기를 더합니다.",
     prices: [
-      ["3곡", "320,000원", "실속"],
-      ["4곡", "360,000원", "일반"],
+      ["3곡", "", "실속"],
+      ["4곡", "", "일반"],
     ],
   },
   {
@@ -231,8 +233,8 @@ const packages = [
     accent: "균형",
     description: "입장, 축가, 행진 장면을 조금 더 풍성하게 채우고 싶은 예식에 어울리는 구성입니다.",
     prices: [
-      ["3곡", "450,000원", "실속"],
-      ["4곡", "500,000원", "일반"],
+      ["3곡", "", "실속"],
+      ["4곡", "", "일반"],
     ],
   },
   {
@@ -241,9 +243,9 @@ const packages = [
     accent: "프리미엄",
     description: "입장부터 축가, 행진까지 공연의 밀도를 높이고 싶은 예식에 적합합니다.",
     prices: [
-      ["3곡", "550,000원", "실속"],
-      ["4곡", "650,000원", "일반"],
-      ["5곡", "750,000원", "고급"],
+      ["3곡", "", "실속"],
+      ["4곡", "", "일반"],
+      ["5곡", "", "고급"],
     ],
   },
 ];
@@ -502,6 +504,7 @@ function StatText({ value }: { value: string }) {
 }
 
 export default function Home() {
+  const phase = usePhase();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [menuPulse, setMenuPulse] = useState(true);
   const [serviceDropdownOpen, setServiceDropdownOpen] = useState(false);
@@ -921,7 +924,7 @@ export default function Home() {
                   </div>
                   <p className="mt-6 min-h-[4.5rem] leading-8 text-[rgba(240,239,233,0.70)]">{pkg.description}</p>
                   <div className="mt-8 space-y-3">
-                    {pkg.prices.map(([songs, price, grade]) => {
+                    {pkg.prices.map(([songs, , grade]) => {
                       const nx = byKey(MUSICAL_UPDATE, `${parseInt(pkg.people)}-${parseInt(songs)}`)!;
                       return (
                       <div key={`${pkg.title}-${songs}`} className="rounded-2xl border border-[rgba(240,239,233,0.10)] bg-white/[0.04] px-5 py-4">
@@ -930,7 +933,7 @@ export default function Home() {
                             <p className="t3 en text-[#F0EFE9]">{songs}</p>
                             <p className="t8 text-[rgba(240,239,233,0.70)]">{grade}</p>
                           </div>
-                          <p className="n2 text-[#C9A96E]">{price.replace(/원$/, "")}{price.endsWith("원") && <span className="won">원</span>}</p>
+                          <p className="n2 text-[#C9A96E]">{won(pick(MUSICAL[`${parseInt(pkg.people)}-${parseInt(songs)}`], phase))}<span className="won">원</span></p>
                         </div>
                         <PriceDelta {...PU_MW} variant="right" className="mt-3 border-t border-[rgba(240,239,233,0.10)] pt-3" now={nx.now} next={nx.next} />
                       </div>

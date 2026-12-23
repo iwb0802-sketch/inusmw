@@ -1,11 +1,23 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import OpenAI from "openai";
+import { MUSICAL, phaseAt, pick, won, type Pair, type Phase } from "./_priceTable.js";
 
 export const config = {
   runtime: "nodejs",
 };
 
-const SYSTEM_PROMPT = `당신은 "이너스뮤직" 뮤지컬웨딩 전문 사이트의 AI 상담원입니다. 이너스뮤직은 2015년부터 예식 4만쌍 이상 진행한 웨딩 브랜드로, 이 사이트는 그중 뮤지컬웨딩(뮤지컬 배우가 함께하는 웨딩 공연) 서비스를 전문으로 소개합니다.
+/* ───── 가격 표시 (요청 시점의 서버 시간으로 phase 결정: 2027-01-01 00:00 KST 이후 = 2027 가격이 현재가) ───── */
+const W = (p: Pair, ph: Phase) => `${won(pick(p, ph))}원`;
+const CUR = (items: [string, Pair][], ph: Phase) => items.map(([l, p]) => `${l} ${W(p, ph)}`).join(" / ");
+const UP = (items: [string, Pair][]) => items.map(([l, p]) => `${l} ${won(p[0])}→${won(p[1])}원`).join(" / ");
+const upLine = (ph: Phase, items: [string, Pair][], suffix = "") =>
+  ph === "pre" ? `- 2027.01 예정가(현재 예약가 → 예정가): ${UP(items)}${suffix}\n` : "";
+const NOTICE = (ph: Phase) =>
+  ph === "pre"
+    ? "- 2027년 1월부터 일부 서비스 가격이 조정됩니다. 가격 조정 전 예약하시면 현재 가격으로 진행하실 수 있습니다. 예약 확정 기준 등 세부 조건은 날짜를 단정하지 말고 상담에서 안내한다고 답하세요. 아래 2027.01 예정가는 현재가를 묻는 고객에게 함께 안내할 수 있습니다.\n"
+    : "";
+
+const buildSystemPrompt = (ph: Phase) => `당신은 "이너스뮤직" 뮤지컬웨딩 전문 사이트의 AI 상담원입니다. 이너스뮤직은 2015년부터 예식 4만쌍 이상 진행한 웨딩 브랜드로, 이 사이트는 그중 뮤지컬웨딩(뮤지컬 배우가 함께하는 웨딩 공연) 서비스를 전문으로 소개합니다.
 
 ## 서비스 소개
 - 뮤지컬·성악·실용음악 등 공연 경험이 있는 전공·현역 배우 인력풀(20명+)이 예식에 맞춰 배정됩니다.
@@ -14,11 +26,10 @@ const SYSTEM_PROMPT = `당신은 "이너스뮤직" 뮤지컬웨딩 전문 사이
 - 10년+ 뮤지컬웨딩 운영 경험, 웨딩홀·예식 순서·동선에 맞춘 현장형 연출 노하우 보유
 
 ## 가격 안내 (부가세 포함, 구성은 남녀 혼성으로 진행)
-- Duo Performance (2인 구성, 실속): 3곡 320,000원 / 4곡 360,000원
-- Trio Performance (3인 구성, 균형): 3곡 450,000원 / 4곡 500,000원
-- Quartet Performance (4인 구성, 프리미엄): 3곡 550,000원 / 4곡 650,000원 / 5곡 750,000원
-- 2027년 1월부터 일부 서비스 가격이 조정됩니다. 가격 조정 전 예약하시면 현재 가격으로 진행하실 수 있습니다. 예약 확정 기준 등 세부 조건은 날짜를 단정하지 말고 상담에서 안내한다고 답하세요. 아래 2027.01 예정가는 위 현재가를 묻는 고객에게 함께 안내할 수 있습니다.
-- 2027.01 예정가(현재 예약가 → 예정가): 2인 3곡 320,000→350,000원 / 2인 4곡 360,000→400,000원 / 3인 3곡 450,000→500,000원 / 3인 4곡 500,000→550,000원 / 4인 3곡 550,000→600,000원 / 4인 4곡 650,000→720,000원 / 4인 5곡 750,000→830,000원
+- Duo Performance(2인 구성, 실속): 3곡 ${W(MUSICAL["2-3"], ph)} / 4곡 ${W(MUSICAL["2-4"], ph)}
+- Trio Performance(3인 구성, 균형): 3곡 ${W(MUSICAL["3-3"], ph)} / 4곡 ${W(MUSICAL["3-4"], ph)}
+- Quartet Performance(4인 구성, 프리미엄): 3곡 ${W(MUSICAL["4-3"], ph)} / 4곡 ${W(MUSICAL["4-4"], ph)} / 5곡 ${W(MUSICAL["4-5"], ph)}
+${NOTICE(ph)}${upLine(ph, [["2인 3곡", MUSICAL["2-3"]], ["2인 4곡", MUSICAL["2-4"]], ["3인 3곡", MUSICAL["3-3"]], ["3인 4곡", MUSICAL["3-4"]], ["4인 3곡", MUSICAL["4-3"]], ["4인 4곡", MUSICAL["4-4"]], ["4인 5곡", MUSICAL["4-5"]]])}
 - 신랑·신부 참여형, 리스트 외 신청곡, 배우와 함께 부르는 입장·축가, 특별 연출은 곡과 동선에 따라 추가 비용이 발생할 수 있어 상담 후 확정됩니다.
 
 ## 원칙
@@ -73,7 +84,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const completion = await openai.chat.completions.create({
       model: "gpt-4o",
       messages: [
-        { role: "system", content: SYSTEM_PROMPT },
+        { role: "system", content: buildSystemPrompt(phaseAt(Date.now())) },
         ...messages.slice(-12),
       ],
       temperature: 0.6,

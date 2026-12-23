@@ -3,6 +3,7 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import fs from "node:fs";
 import path from "node:path";
+import { pricePhasePlugin } from "./price-phase-plugin";
 import { defineConfig, type Plugin, type ViteDevServer } from "vite";
 import { vitePluginManusRuntime } from "vite-plugin-manus-runtime";
 
@@ -206,6 +207,7 @@ function vitePluginStorageProxy(): Plugin {
 // 미리보기용 Manus 런타임(약 366KB 인라인 스크립트)은 개발 서버에서만 사용한다. 운영 빌드 HTML에는 넣지 않는다.
 const buildPlugins = (command: string) => [
   react(),
+  pricePhasePlugin(),
   tailwindcss(),
   jsxLocPlugin(),
   ...(command === "serve" ? [vitePluginManusRuntime()] : []),
