@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import InusCardPopup from "@/components/InusCardPopup";
 import FloatingButtons from "@/components/FloatingButtons";
 import QuickNav from "@/components/musical/QuickNav";
+import { ActorProfileModal, CastIntro } from "@/components/musical/CastProfiles";
 import HeroProof from "@/components/brand/HeroProof";
 import ServiceCrossNav from "@/components/brand/ServiceCrossNav";
 import { useEffect, useRef, useState } from "react";
@@ -525,6 +526,7 @@ export default function Home() {
     return () => clearTimeout(timer);
   }, []);
   const [castProfilesOpen, setCastProfilesOpen] = useState(false);
+  const [actorModal, setActorModal] = useState<(typeof actorCastProfiles)[number] | null>(null);
 
   return (
     <div className="svc-page min-h-screen bg-[#090806] text-[#F0EFE9]">
@@ -984,6 +986,7 @@ export default function Home() {
               align="center"
               compact
             />
+            <CastIntro />
             <div className="mt-12 grid gap-6 lg:grid-cols-[0.92fr_1.08fr]">
               <article className="group relative overflow-hidden rounded-[1.5rem] border border-[rgba(240,239,233,0.10)] bg-[#0d0a07] p-3 sm:rounded-[2.3rem] sm:p-4 md:p-6">
                 <div className="grid gap-6 md:grid-cols-[0.88fr_1.12fr] md:items-stretch">
@@ -1037,7 +1040,7 @@ export default function Home() {
                   <>
                     <div className="mt-7 grid grid-cols-2 items-stretch gap-3 sm:gap-4 md:grid-cols-3">
                       {actorCastProfiles.map((actor) => (
-                        <article key={actor.name} className="group flex h-full flex-col rounded-[1.65rem] border border-[rgba(240,239,233,0.10)] bg-[#0d0a07] p-2.5 text-center  transition duration-500 hover:-translate-y-1 hover:border-[#5BBCB4]/42 hover:bg-[#130f0b] sm:p-3">
+                        <article key={actor.name} onClick={() => setActorModal(actor)} className="cursor-pointer group flex h-full flex-col rounded-[1.65rem] border border-[rgba(240,239,233,0.10)] bg-[#0d0a07] p-2.5 text-center  transition duration-500 hover:-translate-y-1 hover:border-[#5BBCB4]/42 hover:bg-[#130f0b] sm:p-3">
                           <div className="relative aspect-[4/5] overflow-hidden rounded-[1.32rem] border border-[rgba(240,239,233,0.10)] bg-[#050705] ">
                             <img
                               src={actor.image}
@@ -1051,6 +1054,15 @@ export default function Home() {
                               <p className="t7 mt-1 text-[#5BBCB4]">{actor.role}</p>
                             </div>
                             <div className="mt-4 h-px w-full bg-[rgba(240,239,233,0.10)]" />
+                            <button
+                              type="button"
+                              onClick={(e) => { e.stopPropagation(); setActorModal(actor); }}
+                              aria-haspopup="dialog"
+                              aria-label={`${actor.name} 주요 이력 보기`}
+                              className="t7 mt-3 text-[#5BBCB4] transition hover:text-[#e8f5ef]"
+                            >
+                              주요 이력 보기 →
+                            </button>
                           </div>
                         </article>
                       ))}
@@ -1067,6 +1079,8 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <ActorProfileModal actor={actorModal} onClose={() => setActorModal(null)} />
 
         <section id="assurance" className="bg-[#0d0a07] py-20 md:py-28">
           <div className="container">
