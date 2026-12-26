@@ -1006,7 +1006,7 @@ export default function Home() {
                       <h3 className="t3 en mt-5 text-[#F0EFE9]">{managerProfile.name} {managerProfile.title}</h3>
                       <p className="t6 mt-5 text-[rgba(240,239,233,0.80)]">{managerProfile.summary}</p>
                     </div>
-                    <div className="mt-7 grid gap-3 sm:grid-cols-2">
+                    <div className="mt-7 grid grid-cols-[repeat(auto-fit,minmax(min(100%,11rem),1fr))] gap-3">
                       {directorHighlights.map((item) => (
                         <p key={item} className="t7 rounded-2xl border border-[rgba(240,239,233,0.10)] bg-[#120f0b]/82 p-4 text-[#F0EFE9]/86">{item}</p>
                       ))}
