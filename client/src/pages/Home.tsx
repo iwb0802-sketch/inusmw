@@ -19,7 +19,7 @@ import { PriceNotice, PriceDelta } from "@/components/brand/PriceUpdate";
 import { MUSICAL_UPDATE, byKey } from "@/data/priceUpdate";
 import { MUSICAL, won } from "@/data/priceTable";
 import { usePhase, pick } from "@/lib/pricePhase";
-const PU_MW = { accent: "#C9A96E", text: "#F0EFE9", sub: "rgba(215,204,180,0.62)", serif: "var(--font-serif-kr)", display: "var(--font-display-en)" };
+const PU_MW = { accent: "#C9A96E", text: "#F0EFE9", sub: "rgba(215,204,180,0.82)", serif: "var(--font-serif-kr)", display: "var(--font-display-en)" };
 
 import {
   Award,
@@ -101,7 +101,7 @@ const venueVideos: VenueVideo[] = [
 const venueTheme: VenueVideoTheme = {
   accent: "#C9A96E",
   text: "#F0EFE9",
-  muted: "rgba(255,244,216,0.58)",
+  muted: "rgba(255,244,216,0.82)",
   cardBg: "#14100b",
   border: "rgba(240,239,233,0.10)",
   borderHover: "rgba(91,188,180,0.50)",
@@ -444,7 +444,7 @@ function SectionTitle({
         )) : title}
       </h2>
       {description ? (
-        <p className="t5 mx-auto mt-5 max-w-2xl text-[rgba(240,239,233,0.70)]">
+        <p className="t5 mx-auto mt-5 max-w-2xl text-[rgba(240,239,233,0.80)]">
           {description.split("\n").map((line, index, lines) => (
             <span key={`${line}-${index}`} className="block sm:inline">
               {line}
@@ -536,7 +536,7 @@ export default function Home() {
           <a href="#top" className="flex min-w-0 items-center gap-2.5 sm:gap-3" aria-label="이너스뮤직 뮤지컬웨딩 홈으로 이동">
             <BrandLogo service="Musical Wedding" stacked />
           </a>
-          <nav className="b3 hidden items-center gap-7 text-[rgba(240,239,233,0.70)] lg:flex">
+          <nav className="b3 hidden items-center gap-7 text-[rgba(240,239,233,0.80)] lg:flex">
             {navItems.map(([label, href]) => (
               <a key={label} href={href} className="b3 transition hover:text-[#5BBCB4]">
                 {label}
@@ -561,7 +561,7 @@ export default function Home() {
                       target="_blank"
                       rel="noreferrer"
                       onClick={() => setServiceDropdownOpen(false)}
-                      className="b3 flex items-center gap-1.5 px-4 py-2.5 text-[rgba(240,239,233,0.70)] transition hover:bg-[#5BBCB4]/10 hover:text-[#5BBCB4]"
+                      className="b3 flex items-center gap-1.5 px-4 py-2.5 text-[rgba(240,239,233,0.80)] transition hover:bg-[#5BBCB4]/10 hover:text-[#5BBCB4]"
                     >
                       {item.label}
                       {item.isNew ? <span className="t8 rounded-full bg-[#5BBCB4]/20 px-1.5 py-0.5 text-[#5BBCB4]">NEW</span> : null}
@@ -626,7 +626,7 @@ export default function Home() {
 
           <div className="container relative z-10 flex min-h-[calc(100svh-6rem)] flex-col items-center justify-center gap-8 px-5 py-14 text-center sm:gap-8 sm:py-8">
             <div className="animate-rise-in max-w-4xl">
-              <div className="t7 mx-auto inline-flex max-w-full items-center gap-2 rounded-full border border-[rgba(240,239,233,0.10)] bg-[#0f0b08]/50 px-3 py-2 text-[#e8f5ef]  min-[360px]:text-xs sm:gap-3 sm:px-4">
+              <div className="t7 mx-auto inline-flex max-w-full items-center gap-2 rounded-full border border-[rgba(240,239,233,0.10)] bg-[#0f0b08]/50 px-3 py-2 text-[#e8f5ef]  min-[360px]:text-[13px] sm:gap-3 sm:px-4">
                 <span className="whitespace-nowrap">신랑신부가 주인공이 되는 프리미엄 뮤지컬웨딩</span>
               </div>
               <h1 className="t1 mt-6 text-[#F0EFE9] min-[360px]:text-3xl">
@@ -646,7 +646,7 @@ export default function Home() {
               <HeroProof pricingHref="#pricing" className="mt-6 sm:mt-8" />
             </div>
           </div>
-          <a href="#details" className="b2 absolute bottom-7 left-1/2 z-20 hidden -translate-x-1/2 flex-col items-center gap-3 uppercase text-[#5BBCB4]/75 transition hover:text-[#5BBCB4]" aria-label="아래 내용으로 스크롤">
+          <a href="#details" className="b2 absolute bottom-7 left-1/2 z-20 hidden -translate-x-1/2 flex-col items-center gap-3 uppercase text-[#5BBCB4]/85 transition hover:text-[#5BBCB4]" aria-label="아래 내용으로 스크롤">
             <span>Scroll</span>
             <span className="relative h-11 w-px overflow-hidden bg-[rgba(240,239,233,0.10)] after:absolute after:left-0 after:top-0 after:h-5 after:w-px after:animate-[scrollCue_1.8s_ease-in-out_infinite] after:bg-[rgba(240,239,233,0.10)]" />
           </a>
@@ -659,7 +659,7 @@ export default function Home() {
                 <Icon className="h-6 w-6 text-[#5BBCB4]" />
                 <p className="stat stat--jz mt-5 text-[#C9A96E]"><StatText value={value} /></p>
                 <h3 className="t3 en mt-2 text-[#F0EFE9]">{label}</h3>
-                <p className="t7 mt-4 text-[rgba(240,239,233,0.70)]">{caption}</p>
+                <p className="t7 mt-4 text-[rgba(240,239,233,0.80)]">{caption}</p>
               </article>
             ))}
           </div>
@@ -672,7 +672,7 @@ export default function Home() {
               <img src={microphoneImage} alt="골드 톤 마이크 디테일" className="h-[28rem] w-full rounded-[2rem] object-cover" />
               <div className="absolute bottom-8 left-8 right-8 rounded-[1.4rem] border border-[rgba(240,239,233,0.10)] bg-black/55 p-5 ">
                 <p className="t3 text-[#F0EFE9]"><span className="block sm:inline">주인공은 배우가 아니라</span> <span className="block sm:inline">두 분입니다.</span></p>
-                <p className="t7 mt-3 text-[rgba(240,239,233,0.70)]">예식의 품격에 맞춰 공연의 화려함을 섬세하게 조율합니다.</p>
+                <p className="t7 mt-3 text-[rgba(240,239,233,0.80)]">예식의 품격에 맞춰 공연의 화려함을 섬세하게 조율합니다.</p>
               </div>
             </div>
             <div>
@@ -685,7 +685,7 @@ export default function Home() {
                 {concerns.map(([question, answer]) => (
                   <div key={question} className="rounded-[1.5rem] border border-[rgba(240,239,233,0.10)] bg-[#120f0b]/88 p-5">
                     <p className="t3 text-[#F0EFE9]">“{question}”</p>
-                    <p className="t6 mt-3 text-[rgba(240,239,233,0.70)]">{answer}</p>
+                    <p className="t6 mt-3 text-[rgba(240,239,233,0.80)]">{answer}</p>
                   </div>
                 ))}
               </div>
@@ -705,7 +705,7 @@ export default function Home() {
               </span>
               <div className="w-8 h-px" style={{ background: "rgba(240,239,233,0.10)" }} />
             </div>
-            <p className="t7 mt-2" style={{ color: "rgba(255,255,255,0.4)" }}>진행 웨딩홀 · 호텔</p>
+            <p className="t7 mt-2" style={{ color: "rgba(255,255,255, 0.8)" }}>진행 웨딩홀 · 호텔</p>
           </div>
           <div className="relative">
             <div className="absolute left-0 top-0 bottom-0 w-20 z-10 pointer-events-none" style={{ background: "linear-gradient(to right, #0D0E12, transparent)" }} />
@@ -719,14 +719,14 @@ export default function Home() {
             `}</style>
             <div className="mw-marquee-track mb-3">
               {[...["공항컨벤션","구로명품웨딩프로포즈","곤자가컨벤션","국회사랑재","공군회관","규수당","그랜드컨벤션센타","글래드호텔","대림펠리체아트홀","그랜드힐튼서울호텔","국방컨벤션","그랜드하얏트서울호텔","그라치아웨딩컨벤션","강북웨딩피에스타귀족","궁전회관","고려플라자","경남호텔","강동웨딩KDW","가든파이브웨딩컨벤션","가천컨벤션","강남S컨벤션","동서울웨드빌","광명역사웨딩홀","강남라루체","구리중학교","광주중앙교회","경기교총웨딩컨벤션","그래머시코엑스","노보텔앰배서더","남산예술원","누리시아","노빌리티웨딩","노체웨딩홀(인천)","나인트리컨벤션","더뉴컨벤션","더채플앳웨스트","더브릴리에","더빅토리아웨딩파티","더이스턴하우스","더모임DMC타워웨딩","더에스비웨딩컨벤션","더모스트웨딩홀","더리버사이드호텔","더바인","더케이호텔","더포레","더프리마베라","더화이트베일","디노체컨벤션","다온플라츠컨벤션","더블레스컨벤션","더웨딩컨벤션","더다이닝호수","더베네치아","더컨벤션","대구파라다이스호텔","대구인터불고호텔","동두천컨벤션홀","대구뉴욕뉴욕","더프라미스","더플라자호텔","대구노비아갈라","대검찰청","더청담","더휴","로프트가든","라마다서울호텔","라마다서울신도림호텔","루나미엘레","라무르웨딩홀","루벨","런던웨딩프라자","라까사호텔","레노스블랑쉬","라온드베뉴","롯데호텔월드","루이비스컨벤션","르벨상스호텔","라비아컨벤션","르와지르호텔","리베라호텔","라플레이스","메이필드호텔","메리골드호텔","마린아일랜드","메모리스클래식","마리앤코(서울역)","명동라루체","미란다호텔(이천)","뮤지엄웨딩홀","마켓오","베뉴지웨딩컨벤션","보타닉파크웨딩","블리스웨딩컨벤션","베스트웨스턴프리미어구로호텔","보벨르웨딩컨벤션","베스트웨스턴프리미어서울가든호텔","백악관웨딩문화원","베라카채플웨딩홀","베르가모","보통드로제","반포원","보테가마지오","백석더테라스웨딩홀","부천영웨딩홀"], ...["공항컨벤션","구로명품웨딩프로포즈","곤자가컨벤션","국회사랑재","공군회관","규수당","그랜드컨벤션센타","글래드호텔","대림펠리체아트홀","그랜드힐튼서울호텔","국방컨벤션","그랜드하얏트서울호텔","그라치아웨딩컨벤션","강북웨딩피에스타귀족","궁전회관","고려플라자","경남호텔","강동웨딩KDW","가든파이브웨딩컨벤션","가천컨벤션","강남S컨벤션","동서울웨드빌","광명역사웨딩홀","강남라루체","구리중학교","광주중앙교회","경기교총웨딩컨벤션","그래머시코엑스","노보텔앰배서더","남산예술원","누리시아","노빌리티웨딩","노체웨딩홀(인천)","나인트리컨벤션","더뉴컨벤션","더채플앳웨스트","더브릴리에","더빅토리아웨딩파티","더이스턴하우스","더모임DMC타워웨딩","더에스비웨딩컨벤션","더모스트웨딩홀","더리버사이드호텔","더바인","더케이호텔","더포레","더프리마베라","더화이트베일","디노체컨벤션","다온플라츠컨벤션","더블레스컨벤션","더웨딩컨벤션","더다이닝호수","더베네치아","더컨벤션","대구파라다이스호텔","대구인터불고호텔","동두천컨벤션홀","대구뉴욕뉴욕","더프라미스","더플라자호텔","대구노비아갈라","대검찰청","더청담","더휴","로프트가든","라마다서울호텔","라마다서울신도림호텔","루나미엘레","라무르웨딩홀","루벨","런던웨딩프라자","라까사호텔","레노스블랑쉬","라온드베뉴","롯데호텔월드","루이비스컨벤션","르벨상스호텔","라비아컨벤션","르와지르호텔","리베라호텔","라플레이스","메이필드호텔","메리골드호텔","마린아일랜드","메모리스클래식","마리앤코(서울역)","명동라루체","미란다호텔(이천)","뮤지엄웨딩홀","마켓오","베뉴지웨딩컨벤션","보타닉파크웨딩","블리스웨딩컨벤션","베스트웨스턴프리미어구로호텔","보벨르웨딩컨벤션","베스트웨스턴프리미어서울가든호텔","백악관웨딩문화원","베라카채플웨딩홀","베르가모","보통드로제","반포원","보테가마지오","백석더테라스웨딩홀","부천영웨딩홀"]].map((v, i) => (
-                <span key={i} className="t7 flex items-center gap-4 px-5 whitespace-nowrap" style={{ color: "rgba(255,255,255,0.45)" }}>
+                <span key={i} className="t7 flex items-center gap-4 px-5 whitespace-nowrap" style={{ color: "rgba(255,255,255, 0.8)" }}>
                   {v}<span style={{ color: "#C9A96E", opacity: 0.4 }}>✦</span>
                 </span>
               ))}
             </div>
             <div className="mw-marquee-track2">
               {[...["세븐스프링스(목동점)","쉐라톤서울디큐브시티호텔","신도림S컨벤션","상암봄날의정원","스칼라티움(상암)","스탠포드호텔","샤이닝스톤웨딩홀","세상의모든아침","썬프라자웨딩홀","서울여성플라자웨딩홀","서울대교수회관","서울대연구공원컨벤션","쉐라톤서울팔래스호텔","세종대왕기념관웨딩홀","스타시티아트홀","씨어터웨딩프라하","시그니엘서울호텔","수원라마다호텔","선한목자교회","세이웨딩홀(평택)","설악웨딩타운(충남)","세종호텔","수원영통스칼라티움","스카이컨벤션웨딩홀(춘천)","송도센트럴파크호텔(인천)","소소한풍경","신라호텔","양천리더스클럽","웨스턴베니비스","웨딩시티","유앤아이웨딩홀","이룸웨딩컨벤션","63컨벤션센터","아모리스(타임스퀘어)","여의도웨딩컨벤션","웨딩그룹위더스","웨딩여율리","아르테스웨딩","연세플라자","엔티움","용산아이컨벤션","육군회관","엘타워","아이윌웨딩홀","아펠가모","엘루체컨벤션","에디스웨딩컨벤션","웨딩스퀘어","웨딩헤너스","H스퀘어","워커힐호텔","어린이회관려움웨딩홀","웨딩부띠크르블랑","이스턴베니비스","올림픽파크텔","SD웨딩","오월컨벤션(남양주)","Y타워컨벤션","오페르타웨딩홀","인터콘티넨탈호텔","일비노로소","안양더그레이스켈리","인천계산CN천년웨딩홀","AW컨벤션(안산)","AW컨벤션(부암동)","의정부낙원웨딩홀","원주오크밸리리조트","아르델웨딩홀(서산)","이천고려웨딩홀","웨딩제이(의정부)","원천교회","MJ컨벤션","엠팰리스","오페라컨벤션(원주)","오드니엘웨딩홀(분당)","아벤티움","양재시민의숲","아무르웨딩컨벤션","엠플러스웨딩홀","앤유하우스","지밸리컨벤션","정협탑웨딩홀시티","제이오스티엘","JK아트컨벤션","전경련플라자","J타워웨딩","JW컨벤션웨딩홀","JJ웨딩컨벤션(일산)","전주엔타워베일리호텔","GD컨벤션","충주더베이스호텔","청담웨딩홀","청주더빈컨벤션","채원웨딩홀(인천)","K컨벤션","KBS웨딩홀","켄싱턴호텔","콘래드서울호텔","KW컨벤션웨딩홀","K미디어웨딩컨벤션","코리아디자인센터","컨벤션웨딩홀(거창)","탑웨딩타운(경북김천)","프라디아","플로팅아일랜드","피제이호텔","푸르미르호텔(수원)","평창농협예식장","파티오나인","호텔베르누이","해군호텔W웨딩홀","한국교총MW컨벤션","호텔JW메리어트","한스갤러리","한강호텔웨딩홀","행복한웨딩홀(충남)","호서웨딩홀(충남)","하얏트호텔"], ...["세븐스프링스(목동점)","쉐라톤서울디큐브시티호텔","신도림S컨벤션","상암봄날의정원","스칼라티움(상암)","스탠포드호텔","샤이닝스톤웨딩홀","세상의모든아침","썬프라자웨딩홀","서울여성플라자웨딩홀","서울대교수회관","서울대연구공원컨벤션","쉐라톤서울팔래스호텔","세종대왕기념관웨딩홀","스타시티아트홀","씨어터웨딩프라하","시그니엘서울호텔","수원라마다호텔","선한목자교회","세이웨딩홀(평택)","설악웨딩타운(충남)","세종호텔","수원영통스칼라티움","스카이컨벤션웨딩홀(춘천)","송도센트럴파크호텔(인천)","소소한풍경","신라호텔","양천리더스클럽","웨스턴베니비스","웨딩시티","유앤아이웨딩홀","이룸웨딩컨벤션","63컨벤션센터","아모리스(타임스퀘어)","여의도웨딩컨벤션","웨딩그룹위더스","웨딩여율리","아르테스웨딩","연세플라자","엔티움","용산아이컨벤션","육군회관","엘타워","아이윌웨딩홀","아펠가모","엘루체컨벤션","에디스웨딩컨벤션","웨딩스퀘어","웨딩헤너스","H스퀘어","워커힐호텔","어린이회관려움웨딩홀","웨딩부띠크르블랑","이스턴베니비스","올림픽파크텔","SD웨딩","오월컨벤션(남양주)","Y타워컨벤션","오페르타웨딩홀","인터콘티넨탈호텔","일비노로소","안양더그레이스켈리","인천계산CN천년웨딩홀","AW컨벤션(안산)","AW컨벤션(부암동)","의정부낙원웨딩홀","원주오크밸리리조트","아르델웨딩홀(서산)","이천고려웨딩홀","웨딩제이(의정부)","원천교회","MJ컨벤션","엠팰리스","오페라컨벤션(원주)","오드니엘웨딩홀(분당)","아벤티움","양재시민의숲","아무르웨딩컨벤션","엠플러스웨딩홀","앤유하우스","지밸리컨벤션","정협탑웨딩홀시티","제이오스티엘","JK아트컨벤션","전경련플라자","J타워웨딩","JW컨벤션웨딩홀","JJ웨딩컨벤션(일산)","전주엔타워베일리호텔","GD컨벤션","충주더베이스호텔","청담웨딩홀","청주더빈컨벤션","채원웨딩홀(인천)","K컨벤션","KBS웨딩홀","켄싱턴호텔","콘래드서울호텔","KW컨벤션웨딩홀","K미디어웨딩컨벤션","코리아디자인센터","컨벤션웨딩홀(거창)","탑웨딩타운(경북김천)","프라디아","플로팅아일랜드","피제이호텔","푸르미르호텔(수원)","평창농협예식장","파티오나인","호텔베르누이","해군호텔W웨딩홀","한국교총MW컨벤션","호텔JW메리어트","한스갤러리","한강호텔웨딩홀","행복한웨딩홀(충남)","호서웨딩홀(충남)","하얏트호텔"]].map((v, i) => (
-                <span key={i} className="t7 flex items-center gap-4 px-5 whitespace-nowrap" style={{ color: "rgba(255,255,255,0.45)" }}>
+                <span key={i} className="t7 flex items-center gap-4 px-5 whitespace-nowrap" style={{ color: "rgba(255,255,255, 0.8)" }}>
                   {v}<span style={{ color: "#5BBCB4", opacity: 0.4 }}>✦</span>
                 </span>
               ))}
@@ -799,7 +799,7 @@ export default function Home() {
                         <span className="t7 text-[#5BBCB4]">{step.no}</span>
                         <h4 className="t3 en truncate text-[#F0EFE9]">{step.title}</h4>
                       </div>
-                      <p className="t7 mt-1.5 truncate text-[rgba(240,239,233,0.70)]">{step.body}</p>
+                      <p className="t7 mt-1.5 truncate text-[rgba(240,239,233,0.80)]">{step.body}</p>
                     </article>
                   ))}
                 </div>
@@ -822,7 +822,7 @@ export default function Home() {
                           <p className="t8 text-[#5BBCB4]">{subtitle}</p>
                         </div>
                       </div>
-                      <p className="t7 mt-2 text-[rgba(240,239,233,0.70)]">{body}</p>
+                      <p className="t7 mt-2 text-[rgba(240,239,233,0.80)]">{body}</p>
                     </article>
                   ))}
                 </div>
@@ -837,7 +837,7 @@ export default function Home() {
                 <AccordionContent className="px-1 pb-4">
                   <div className="grid gap-2 md:grid-cols-2">
                     {["인원 수에 맞는 무선·유선 마이크 확인", "유선마이크 혼용 시 동선 제한 가능", "버진로드 폭이 좁으면 구성 축소 가능", "장비대여 필요 시 예식장과 사전 음향 조율"].map((item) => (
-                      <p key={item} className="t7 rounded-2xl border border-[rgba(240,239,233,0.10)] bg-white/[0.04] p-3 text-[rgba(240,239,233,0.70)]">{item}</p>
+                      <p key={item} className="t7 rounded-2xl border border-[rgba(240,239,233,0.10)] bg-white/[0.04] p-3 text-[rgba(240,239,233,0.80)]">{item}</p>
                     ))}
                   </div>
                 </AccordionContent>
@@ -851,7 +851,7 @@ export default function Home() {
                 </AccordionTrigger>
                 <p className="t7 px-5 pb-5 text-[#5BBCB4]/85">예약 후 전체 곡 리스트를 메일로 보내 드립니다.</p>
                 <AccordionContent className="px-3 pb-4">
-                  <p className="px-2 pb-5 leading-8 text-[rgba(240,239,233,0.70)]">곡 리스트는 상담 시 예식 순서와 홀 조건에 맞춰 최종 제안됩니다.</p>
+                  <p className="px-2 pb-5 leading-8 text-[rgba(240,239,233,0.80)]">곡 리스트는 상담 시 예식 순서와 홀 조건에 맞춰 최종 제안됩니다.</p>
                   <div className="grid gap-3 md:grid-cols-2">
                     {songGroups.map((group) => (
                       <div key={group.title} className="rounded-[1.25rem] border border-[rgba(240,239,233,0.10)] bg-black/25 p-4">
@@ -873,7 +873,7 @@ export default function Home() {
                           <span className="t3 break-keep text-[#F0EFE9]">장면별 레퍼토리 더보기</span>
                         </span>
                       </AccordionTrigger>
-                      <p className="t6 px-4 pb-5 text-[rgba(240,239,233,0.70)] md:px-5">대표곡 외에도 예식 장면과 분위기에 맞춰 선택할 수 있는 다양한 곡들이 준비되어 있습니다.</p>
+                      <p className="t6 px-4 pb-5 text-[rgba(240,239,233,0.80)] md:px-5">대표곡 외에도 예식 장면과 분위기에 맞춰 선택할 수 있는 다양한 곡들이 준비되어 있습니다.</p>
                       <AccordionContent className="px-2 pb-4 md:px-3">
                         <div className="space-y-3">
                           {repertoireGroups.map((group, index) => (
@@ -882,7 +882,7 @@ export default function Home() {
                                 <div>
                                   <p className="lbl uppercase text-[#5BBCB4]/80">Scene {String(index + 1).padStart(2, "0")}</p>
                                   <h4 className="t3 en mt-1 break-keep text-[#F0EFE9]">{group.title}</h4>
-                                  <p className="t7 mt-2 break-keep text-[rgba(240,239,233,0.70)]">{group.caption}</p>
+                                  <p className="t7 mt-2 break-keep text-[rgba(240,239,233,0.80)]">{group.caption}</p>
                                 </div>
                                 <span className="t8 w-fit rounded-full border border-[rgba(240,239,233,0.10)] bg-[#5BBCB4]/10 px-3 py-1 text-[#5BBCB4]">{group.songs.length}곡 예시</span>
                               </div>
@@ -894,7 +894,7 @@ export default function Home() {
                             </div>
                           ))}
                         </div>
-                        <p className="t6 mt-5 rounded-[1.25rem] border border-[rgba(240,239,233,0.10)] bg-[#5BBCB4]/8 px-4 py-4 text-[rgba(240,239,233,0.70)]">
+                        <p className="t6 mt-5 rounded-[1.25rem] border border-[rgba(240,239,233,0.10)] bg-[#5BBCB4]/8 px-4 py-4 text-[rgba(240,239,233,0.80)]">
                           리스트 외 신청곡도 상담 가능합니다. 실제 진행곡은 예식장 음향 환경, 배우 구성, 동선, 두 분의 취향을 함께 확인한 뒤 가장 자연스러운 순서로 제안드립니다.
                         </p>
                       </AccordionContent>
@@ -924,7 +924,7 @@ export default function Home() {
                     </div>
                     <span className="t7 shrink-0 whitespace-nowrap rounded-full border border-[rgba(240,239,233,0.10)] bg-[#C9A96E]/10 px-3.5 py-2 text-[#C9A96E] sm:px-4">{pkg.accent}</span>
                   </div>
-                  <p className="mt-6 min-h-[4.5rem] leading-8 text-[rgba(240,239,233,0.70)]">{pkg.description}</p>
+                  <p className="mt-6 min-h-[4.5rem] leading-8 text-[rgba(240,239,233,0.80)]">{pkg.description}</p>
                   <div className="mt-8 space-y-3">
                     {pkg.prices.map(([songs, , grade]) => {
                       const nx = byKey(MUSICAL_UPDATE, `${parseInt(pkg.people)}-${parseInt(songs)}`)!;
@@ -933,7 +933,7 @@ export default function Home() {
                         <div className="flex items-center justify-between">
                           <div>
                             <p className="t3 en text-[#F0EFE9]">{songs}</p>
-                            <p className="t8 text-[rgba(240,239,233,0.70)]">{grade}</p>
+                            <p className="t8 text-[rgba(240,239,233,0.80)]">{grade}</p>
                           </div>
                           <p className="n2 text-[#C9A96E]">{won(pick(MUSICAL[`${parseInt(pkg.people)}-${parseInt(songs)}`], phase))}<span className="won">원</span></p>
                         </div>
@@ -947,7 +947,7 @@ export default function Home() {
             </div>
             <div className="mt-8 rounded-[1.8rem] border border-[rgba(240,239,233,0.10)] bg-[#130f0b] p-6 text-center">
               <p className="t3 text-[#F0EFE9]">신랑·신부 참여형은 별도 상담형입니다.</p>
-              <p className="t6 mt-3 text-[rgba(240,239,233,0.70)]">
+              <p className="t6 mt-3 text-[rgba(240,239,233,0.80)]">
                 리스트 외 신청곡, 배우와 함께 부르는 <br className="sm:hidden" />
                 입장·축가, 특별 연출은 <br className="sm:hidden" />
                 곡과 동선에 따라 추가 비용이 <br className="sm:hidden" />
@@ -1004,7 +1004,7 @@ export default function Home() {
                         Musical Team Manager
                       </div>
                       <h3 className="t3 en mt-5 text-[#F0EFE9]">{managerProfile.name} {managerProfile.title}</h3>
-                      <p className="t6 mt-5 text-[rgba(240,239,233,0.70)]">{managerProfile.summary}</p>
+                      <p className="t6 mt-5 text-[rgba(240,239,233,0.80)]">{managerProfile.summary}</p>
                     </div>
                     <div className="mt-7 grid gap-3 sm:grid-cols-2">
                       {directorHighlights.map((item) => (
@@ -1068,7 +1068,7 @@ export default function Home() {
                       ))}
                     </div>
                     <div className="mt-6 rounded-[1.4rem] border border-[rgba(240,239,233,0.10)] bg-[#120f0b]/70 p-5 text-center sm:p-6">
-                      <p className="t6 text-[rgba(240,239,233,0.70)]">
+                      <p className="t6 text-[rgba(240,239,233,0.80)]">
                         공개된 프로필 외에도 검증된 배우 <span className="font-semibold text-[#5BBCB4]">20인</span>이 더 있습니다.<br className="hidden sm:block" />
                         예식 분위기와 일정에 맞춰 가장 어울리는 배우를 이너스뮤직이 직접 큐레이션해 배정합니다.
                       </p>
@@ -1097,7 +1097,7 @@ export default function Home() {
                     <Icon className="h-6 w-6 md:h-7 md:w-7" />
                   </div>
                   <h3 className="t3 en mt-5 whitespace-nowrap text-[#F0EFE9]">{title}</h3>
-                  <p className="t6 mx-auto mt-3 max-w-[16rem] text-[rgba(240,239,233,0.70)]">{body}</p>
+                  <p className="t6 mx-auto mt-3 max-w-[16rem] text-[rgba(240,239,233,0.80)]">{body}</p>
                 </article>
               ))}
             </div>
@@ -1123,7 +1123,7 @@ export default function Home() {
                 <span className="block sm:inline">뮤지컬 축가만</span>
                 <span className="block sm:inline"> 원하시는 경우</span>
               </h2>
-              <p className="mt-5 leading-8 text-[rgba(240,239,233,0.70)]">뮤지컬 배우가 예식 분위기에 맞는 축가 한 곡을 제안합니다.</p>
+              <p className="mt-5 leading-8 text-[rgba(240,239,233,0.80)]">뮤지컬 배우가 예식 분위기에 맞는 축가 한 곡을 제안합니다.</p>
               <div className="mt-7">
                 <ExternalButton href={musicalSongUrl} variant="mint">뮤지컬축가 안내 보기</ExternalButton>
               </div>
@@ -1144,7 +1144,7 @@ export default function Home() {
                       {benefitCards.map((benefit) => (
                         <div key={benefit.title} className="rounded-[1.35rem] border border-[rgba(240,239,233,0.10)] bg-black/24 p-4">
                           <h3 className="t3 en text-[#F0EFE9]">{benefit.title}</h3>
-                          <p className="t7 mt-2 text-[rgba(240,239,233,0.70)]">{benefit.body}</p>
+                          <p className="t7 mt-2 text-[rgba(240,239,233,0.80)]">{benefit.body}</p>
                           {benefit.actionUrl ? (
                             <a href={benefit.actionUrl} target="_blank" rel="noreferrer" className="b2 mt-4 inline-flex rounded-full border border-[rgba(240,239,233,0.10)] bg-[#5BBCB4]/10 px-4 py-2 text-[#F0EFE9] transition hover:border-[#5BBCB4]/45 hover:text-[#F0EFE9]">
                               {benefit.actionLabel}
@@ -1177,7 +1177,7 @@ export default function Home() {
                     </span>
                   </AccordionTrigger>
                   <AccordionContent>
-                    <p className="t6 pb-5 pl-11 text-[rgba(240,239,233,0.70)]">{item.a}</p>
+                    <p className="t6 pb-5 pl-11 text-[rgba(240,239,233,0.80)]">{item.a}</p>
                   </AccordionContent>
                 </AccordionItem>
               ))}
@@ -1199,7 +1199,7 @@ export default function Home() {
                 <span className="mt-2 block gold-text">어울리는 곡과 구성을</span>
                 <span className="block gold-text">안내드립니다.</span>
               </h2>
-              <p className="t5 mx-auto mt-6 max-w-[38rem] text-[rgba(240,239,233,0.70)] min-[360px]:text-[0.88rem]">
+              <p className="t5 mx-auto mt-6 max-w-[38rem] text-[rgba(240,239,233,0.80)] min-[360px]:text-[0.88rem]">
                 원하시는 분위기를 말씀해 주시면 <br className="sm:hidden" />
                 인원, 곡, 장면 구성을 쉽게 정리해 <br className="sm:hidden" />
                 상담에서 안내해 드립니다.
@@ -1221,14 +1221,14 @@ export default function Home() {
       </main>
 
       <footer className="border-t border-[rgba(240,239,233,0.10)] bg-[#070604] py-12">
-        <div className="t7 container flex flex-col items-center gap-3 text-center text-[rgba(240,239,233,0.70)]">
+        <div className="t7 container flex flex-col items-center gap-3 text-center text-[rgba(240,239,233,0.80)]">
           <p className="font-display text-sm tracking-[0.28em] text-[#F0EFE9]">INUS MUSIC</p>
-          <p className="lbl uppercase text-[#C9A96E]/70">Premium Musical Wedding</p>
+          <p className="lbl uppercase text-[#C9A96E]/85">Premium Musical Wedding</p>
           <div className="mt-3">
             <p>대표자: 신유진 | 사업자번호: 299-90-00178</p>
             <p>사무실 주소: 서울 광진구 자양로 165 4층 | TEL: 02-423-2772</p>
           </div>
-          <p className="mt-2 text-[rgba(240,239,233,0.70)]">&copy; 2015-2026 INUS MUSIC. All rights reserved.</p>
+          <p className="mt-2 text-[rgba(240,239,233,0.80)]">&copy; 2015-2026 INUS MUSIC. All rights reserved.</p>
         </div>
       </footer>
     </div>

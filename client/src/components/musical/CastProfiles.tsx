@@ -119,11 +119,11 @@ export function CastIntro() {
       <h3 className="t3 text-[#F0EFE9]">
         <Nb>무대에서 쌓아 온 실력,</Nb> <Nb>예식에서 완성되는 감동.</Nb>
       </h3>
-      <p className="t7 mt-5 text-[rgba(240,239,233,0.70)]">
+      <p className="t7 mt-5 text-[rgba(240,239,233,0.80)]">
         <Nb>뮤지컬을 비롯해 국립극장 공연,</Nb> <Nb>뮤지컬 갈라쇼,</Nb> <Nb>영화·드라마 등</Nb>{" "}
         <Nb>다양한 무대와 작품에서 활동해 온</Nb> <Nb>전문 배우들이 함께합니다.</Nb>
       </p>
-      <p className="t7 mt-4 text-[rgba(240,239,233,0.70)]">
+      <p className="t7 mt-4 text-[rgba(240,239,233,0.80)]">
         <Nb>대표 배우 모두 8년 이상의</Nb> <Nb>뮤지컬웨딩 공연 경력을 바탕으로</Nb>{" "}
         <Nb>섬세한 감정 표현과</Nb> <Nb>풍성한 하모니를 선사하며,</Nb> <Nb>예식의 흐름에 어울리는</Nb>{" "}
         <Nb>완성도 높은 공연을 만들어 갑니다.</Nb>
@@ -173,7 +173,7 @@ export function ActorProfileModal({ actor, onClose }: { actor: Actor | null; onC
               onClick={onClose}
               aria-label="닫기"
               className="absolute right-4 top-4 z-10 flex h-8 w-8 items-center justify-center rounded-full"
-              style={{ backgroundColor: "rgba(255,255,255,0.08)", color: "rgba(255,255,255,0.7)" }}
+              style={{ backgroundColor: "rgba(255,255,255,0.08)", color: "rgba(255,255,255, 0.8)" }}
             >
               <X className="h-4 w-4" />
             </button>
@@ -191,7 +191,7 @@ export function ActorProfileModal({ actor, onClose }: { actor: Actor | null; onC
               </div>
               {/* 2. 주요 이력 */}
               <div className="border-t border-[rgba(240,239,233,0.10)] px-5 pb-6 pt-5">
-                <p className="t8 mb-3 text-[rgba(240,239,233,0.70)]">주요 이력</p>
+                <p className="t8 mb-3 text-[rgba(240,239,233,0.80)]">주요 이력</p>
                 <ul className="flex flex-col gap-2" data-actor-highlights>
                   {info.items.map((it, i) => (
                     <li key={i} className="t7 flex items-start gap-2.5 text-[rgba(240,239,233,0.85)]" style={i === 0 ? { color: "#F0EFE9", fontWeight: 600 } : undefined}>

@@ -131,7 +131,7 @@ export default function FloatingButtons() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={sns.label}
-              className={`flex items-center justify-center w-8 min-[480px]:w-11 h-full py-3 text-[#5BBCB4]/65 hover:text-[#5BBCB4] hover:bg-[#5BBCB4]/10 transition-all duration-200 active:scale-95 ${
+              className={`flex items-center justify-center w-8 min-[480px]:w-11 h-full py-3 text-[#5BBCB4]/85 hover:text-[#5BBCB4] hover:bg-[#5BBCB4]/10 transition-all duration-200 active:scale-95 ${
                 i < snsLinks.length - 1 ? "border-r border-[rgba(240,239,233,0.10)]" : ""
               }`}
             >
