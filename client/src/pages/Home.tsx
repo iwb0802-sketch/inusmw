@@ -461,8 +461,8 @@ function SectionTitle({
 function ConsultationButton({ children, variant = "mint" }: { children: string; variant?: "mint" | "outline" }) {
   const className =
     variant === "mint"
-      ? "w-full rounded-lg border border-[#5BBCB4] bg-[#5BBCB4] px-5 py-4 text-sm font-bold text-[#0D0E12] transition hover:bg-[#5BBCB4] hover:border-[#5BBCB4] sm:w-auto sm:px-7 sm:py-6 sm:text-base"
-      : "w-full rounded-lg border border-[rgba(240,239,233,0.10)] bg-[#0f0b08]/70 px-5 py-4 text-sm font-bold text-[#F0EFE9] hover:border-[#5BBCB4]/60 hover:bg-[#5BBCB4]/10 hover:text-white sm:w-auto sm:px-7 sm:py-6 sm:text-base";
+      ? "min-h-[44px] w-full rounded-lg border border-[#5BBCB4] bg-[#5BBCB4] px-5 py-4 text-sm font-bold text-[#0D0E12] transition hover:bg-[#5BBCB4] hover:border-[#5BBCB4] sm:w-auto sm:px-7 sm:py-6 sm:text-base"
+      : "min-h-[44px] w-full rounded-lg border border-[rgba(240,239,233,0.10)] bg-[#0f0b08]/70 px-5 py-4 text-sm font-bold text-[#F0EFE9] hover:border-[#5BBCB4]/60 hover:bg-[#5BBCB4]/10 hover:text-white sm:w-auto sm:px-7 sm:py-6 sm:text-base";
 
   return (
     <Button asChild type="button" size="lg" variant={variant === "mint" ? "default" : "outline"} className={className}>
@@ -481,8 +481,8 @@ function ExternalButton({ href, children, variant = "outline" }: { href: string;
       variant={variant === "mint" ? "default" : "outline"}
       className={
         variant === "mint"
-          ? "b1 rounded-lg border border-[rgba(240,239,233,0.10)] bg-transparent px-6 py-5 text-[#F0EFE9] hover:bg-[#5BBCB4]/10 hover:text-[#F0EFE9]"
-          : "b1 rounded-lg border border-[rgba(240,239,233,0.10)] bg-transparent px-6 py-5 text-[#F0EFE9] hover:border-[#5BBCB4]/70 hover:text-[#F0EFE9]"
+          ? "b1 min-h-[44px] rounded-lg border border-[rgba(240,239,233,0.10)] bg-transparent px-6 py-5 text-[#F0EFE9] hover:bg-[#5BBCB4]/10 hover:text-[#F0EFE9]"
+          : "b1 min-h-[44px] rounded-lg border border-[rgba(240,239,233,0.10)] bg-transparent px-6 py-5 text-[#F0EFE9] hover:border-[#5BBCB4]/70 hover:text-[#F0EFE9]"
       }
     >
       <a href={href} target="_blank" rel="noreferrer">
@@ -534,7 +534,7 @@ export default function Home() {
       <InusCardPopup />
       <header className="fixed inset-x-0 top-0 z-50 border-b border-[rgba(240,239,233,0.10)] bg-[#090806]/80 backdrop-blur-xl">
         <div className="container relative flex h-[4.75rem] items-center justify-between py-4 pr-24 lg:pr-0">
-          <a href="#top" className="flex min-w-0 items-center gap-2.5 sm:gap-3" aria-label="이너스뮤직 뮤지컬웨딩 홈으로 이동">
+          <a href="#top" className="tx-y flex min-w-0 items-center gap-2.5 sm:gap-3" aria-label="이너스뮤직 뮤지컬웨딩 홈으로 이동">
             <BrandLogo service="Musical Wedding" stacked />
           </a>
           <nav className="b3 hidden items-center gap-7 text-[rgba(240,239,233,0.80)] lg:flex">
@@ -585,7 +585,7 @@ export default function Home() {
           </button>
         </div>
         {mobileMenuOpen ? (
-          <div className="lg:hidden">
+          <div className="lg:hidden max-h-[calc(100dvh-4.75rem)] overflow-y-auto overscroll-contain">
             <div className="border-t border-[rgba(240,239,233,0.10)] bg-[#090806]/96 px-4 pb-5 pt-3  ">
               <MyWeddingCard />
               <nav className="grid grid-cols-3 gap-2" aria-label="모바일 주요 메뉴">
@@ -594,7 +594,7 @@ export default function Home() {
                     key={label}
                     href={href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="b1 rounded-full border border-[rgba(240,239,233,0.10)] bg-[#120f0b]/88 px-3 py-3 text-center text-[#F0EFE9] transition hover:border-[#5BBCB4]/45 hover:bg-[#5BBCB4]/10 hover:text-[#e8f5ef]"
+                    className="b1 flex min-h-[44px] items-center justify-center rounded-full border border-[rgba(240,239,233,0.10)] bg-[#120f0b]/88 px-3 py-3 text-center text-[#F0EFE9] transition hover:border-[#5BBCB4]/45 hover:bg-[#5BBCB4]/10 hover:text-[#e8f5ef]"
                   >
                     {label}
                   </a>
@@ -607,7 +607,7 @@ export default function Home() {
                     target="_blank"
                     rel="noreferrer"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="b1 relative rounded-full border border-[rgba(240,239,233,0.10)] bg-[#100c08]/88 px-3 py-3 text-center text-[#5BBCB4]/80 transition hover:border-[#5BBCB4]/45 hover:bg-[#5BBCB4]/10 hover:text-[#e8f5ef]"
+                    className="b1 relative flex min-h-[44px] items-center justify-center rounded-full border border-[rgba(240,239,233,0.10)] bg-[#100c08]/88 px-3 py-3 text-center text-[#5BBCB4]/80 transition hover:border-[#5BBCB4]/45 hover:bg-[#5BBCB4]/10 hover:text-[#e8f5ef]"
                   >
                     {item.label}
                     {item.isNew ? <span className="t8 absolute -right-1 -top-1 rounded-full bg-[#C9A96E] px-1.5 py-0.5 text-[#0d0a07]">NEW</span> : null}
@@ -642,7 +642,7 @@ export default function Home() {
               </p>
               <div className="mt-7 flex w-full max-w-md flex-col items-center justify-center gap-3 sm:mt-8 sm:max-w-none sm:flex-row sm:gap-4">
                 <ConsultationButton>카카오톡 상담</ConsultationButton>
-                <Button asChild size="lg" className="b1 w-full rounded-lg border border-[rgba(240,239,233,0.10)] bg-transparent px-5 py-4 text-[#F0EFE9] transition hover:bg-[#5BBCB4]/10 hover:text-[#F0EFE9] sm:w-auto sm:px-7 sm:py-6">
+                <Button asChild size="lg" className="b1 min-h-[44px] w-full rounded-lg border border-[rgba(240,239,233,0.10)] bg-transparent px-5 py-4 text-[#F0EFE9] transition hover:bg-[#5BBCB4]/10 hover:text-[#F0EFE9] sm:w-auto sm:px-7 sm:py-6">
                   <a href="#details">자세한 내용 보기</a>
                 </Button>
               </div>
@@ -1209,7 +1209,7 @@ export default function Home() {
               </p>
               <div className="mt-10 flex w-full max-w-md flex-col items-center justify-center gap-3 sm:max-w-none sm:flex-row sm:gap-4">
                 <ConsultationButton>카카오톡 상담</ConsultationButton>
-                <Button asChild size="lg" variant="outline" className="b1 w-full rounded-full border-[rgba(240,239,233,0.10)] bg-black/20 px-5 py-4 text-[#F0EFE9] hover:bg-[#5BBCB4]/10 hover:text-[#F0EFE9] sm:w-auto sm:px-7 sm:py-6">
+                <Button asChild size="lg" variant="outline" className="b1 min-h-[44px] w-full rounded-full border-[rgba(240,239,233,0.10)] bg-black/20 px-5 py-4 text-[#F0EFE9] hover:bg-[#5BBCB4]/10 hover:text-[#F0EFE9] sm:w-auto sm:px-7 sm:py-6">
                   <a href="#pricing">가격 구성 다시 보기 <ChevronRight className="ml-1 h-4 w-4" /></a>
                 </Button>
               </div>
