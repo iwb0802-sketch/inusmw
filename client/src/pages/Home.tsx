@@ -4,6 +4,7 @@
  * 사용자가 제공한 상품·가격·후기 자료를 원본 이미지 나열 없이 프리미엄 상세페이지 흐름으로 재해석한다.
  * 8차 프로필 규칙: 배우 사진은 원형 강제 크롭을 피하고, 동일한 포스터형 프레임 안에서 얼굴 중심과 카드 기준선을 맞춘다.
  */
+import { MyWeddingButton, MyWeddingCard } from "@/components/brand/MyWeddingNav";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import VenueVideoGallery, { type VenueVideo, type VenueVideoTheme } from "@/components/VenueVideoGallery";
@@ -570,6 +571,7 @@ export default function Home() {
                 </div>
               )}
             </div>
+            <MyWeddingButton />
           </nav>
           <button
             type="button"
@@ -585,6 +587,7 @@ export default function Home() {
         {mobileMenuOpen ? (
           <div className="lg:hidden">
             <div className="border-t border-[rgba(240,239,233,0.10)] bg-[#090806]/96 px-4 pb-5 pt-3  ">
+              <MyWeddingCard />
               <nav className="grid grid-cols-3 gap-2" aria-label="모바일 주요 메뉴">
                 {navItems.map(([label, href]) => (
                   <a
