@@ -13,6 +13,7 @@ import InusCardPopup from "@/components/InusCardPopup";
 import FloatingButtons from "@/components/FloatingButtons";
 import QuickNav from "@/components/musical/QuickNav";
 import { ActorProfileModal, CastIntro } from "@/components/musical/CastProfiles";
+import { VatNotice } from "@/components/brand/VatNotice";
 import HeroProof from "@/components/brand/HeroProof";
 import ServiceCrossNav from "@/components/brand/ServiceCrossNav";
 import { useEffect, useRef, useState } from "react";
@@ -948,6 +949,7 @@ export default function Home() {
                 </article>
               ))}
             </div>
+            <VatNotice color="rgba(240,239,233,0.80)" className="mt-8" />
             <div className="mt-8 rounded-[1.8rem] border border-[rgba(240,239,233,0.10)] bg-[#130f0b] p-6 text-center">
               <p className="t3 text-[#F0EFE9]">신랑·신부 참여형은 별도 상담형입니다.</p>
               <p className="t6 mt-3 text-[rgba(240,239,233,0.80)]">
